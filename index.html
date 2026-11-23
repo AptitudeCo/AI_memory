@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Static Site</title>
+  <style>
+    :root { --accent: #2f6feb; --text: #1b1f24; --muted: #57606a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #f6f8fa 0%, #eef2f7 100%);
+      padding: 2rem;
+    }
+    main {
+      max-width: 640px;
+      width: 100%;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 24px rgba(27, 31, 36, 0.08);
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    p.lead { margin: 0 0 1.5rem; color: var(--muted); }
+    ul { padding-left: 1.25rem; color: var(--muted); line-height: 1.7; }
+    code {
+      background: #eff2f5;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    a { color: var(--accent); }
+    footer { margin-top: 2rem; color: var(--muted); font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My Static Site</h1>
+    <p class="lead">A clean starting point. Edit <code>index.html</code> and commit your changes.</p>
+    <ul>
+      <li>Add more pages by creating new <code>.html</code> files</li>
+      <li>Style with <code>style.css</code> or any CSS framework</li>
+      <li>Publish free via GitHub Pages</li>
+    </ul>
+    <footer>Built with plain HTML &amp; CSS.</footer>
+  </main>
+</body>
+</html>
