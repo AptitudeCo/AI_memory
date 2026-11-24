@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="simple-title simple-desc">
+   <title id="simple-title">A user exchanges input and output with an LLM inside a harness</title>
+   <desc id="simple-desc">A human figure labeled User stands on the left. On the right, a teal circle labeled LLM sits inside a larger peach circle labeled Harness. One arrow points from the user toward the harness, and a second arrow points back toward the user.</desc>
+   <defs>
+    <marker id="simple-right" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+   </defs>
+   <rect width="1200" height="520" fill="#faf9f5"/>
+   <circle cx="875" cy="255" r="190" fill="#f3dfc9" stroke="#b88d66" stroke-width="2"/>
+   <circle cx="875" cy="270" r="123" fill="#c8e3e4" stroke="#79a9ae" stroke-width="2"/>
+   <text x="875" y="120" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" fill="#80532d">Harness</text>
+   <text x="875" y="281" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" fill="#226a70">LLM</text>
+   <g fill="none" stroke="#52696c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="240" cy="147" r="40" fill="#faf9f5"/>
+    <path d="M240 191 V295 M177 249 L240 212 L303 249 M240 295 L189 378 M240 295 L291 378"/>
+   </g>
+   <text x="240" y="438" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#243235">User</text>
+   <path d="M350 220 H678" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#simple-right)"/>
+   <path d="M678 290 H350" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#simple-right)"/>
+  </svg>

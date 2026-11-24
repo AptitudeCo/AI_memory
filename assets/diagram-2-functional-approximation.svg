@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" role="img" aria-labelledby="approx-title approx-desc">
+   <title id="approx-title">User input modeled as stochastic, stochastic LLM generation, and deterministic harness operations</title>
+   <desc id="approx-desc">The user's input is modeled as stochastic. The LLM uses stochastic generation. The harness supplies deterministic operations. These are functional approximations, not claims about ultimate determinism or human agency being literal randomness.</desc>
+   <defs>
+    <marker id="approx-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+   </defs>
+   <rect width="1200" height="590" fill="#faf9f5"/>
+   <circle cx="875" cy="255" r="190" fill="#f3dfc9" stroke="#b88d66" stroke-width="2"/>
+   <circle cx="875" cy="285" r="120" fill="#c8e3e4" stroke="#79a9ae" stroke-width="2"/>
+   <text x="875" y="110" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" fill="#80532d">Harness</text>
+   <text x="875" y="144" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#80532d">Deterministic operations</text>
+   <text x="875" y="278" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" fill="#226a70">LLM</text>
+   <text x="875" y="314" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#226a70">Stochastic</text>
+   <text x="875" y="343" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#226a70">generation</text>
+   <g fill="none" stroke="#52696c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="240" cy="147" r="40" fill="#faf9f5"/>
+    <path d="M240 191 V295 M177 249 L240 212 L303 249 M240 295 L189 378 M240 295 L291 378"/>
+   </g>
+   <text x="240" y="426" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#243235">User</text>
+   <text x="240" y="462" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#52696c">Input modeled as stochastic</text>
+   <path d="M350 220 H678" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#approx-arrow)"/>
+   <path d="M678 290 H350" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#approx-arrow)"/>
+   <line x1="64" y1="502" x2="1136" y2="502" stroke="#d1d8d5"/>
+   <text x="600" y="538" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566366">A functional approximation</text>
+   <text x="600" y="567" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#566366">Not claims about ultimate determinism or human agency being literal randomness.</text>
+  </svg>

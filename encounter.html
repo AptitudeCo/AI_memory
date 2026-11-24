@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Human–AI Encounter — Diagrams 1 &amp; 2</title>
+<meta name="description" content="The cast, and the functional split: a user exchanges input and output with an LLM inside a harness.">
+<style>
+:root{color-scheme:light;--ink:#243235;--muted:#566366;--paper:#faf9f5;--line:#d1d8d5;--accent:#226a70;--base:clamp(1rem,.96rem + .2vw,1.125rem);--small:.875rem;--heading:clamp(1.5rem,1.2rem + 1vw,2rem)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:var(--base);line-height:1.7}
+main{max-width:1440px;margin:auto;padding:48px clamp(20px,4vw,64px) 80px}
+header{max-width:900px;margin-bottom:40px}h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.1rem,1.3rem + 2.2vw,3.8rem);font-weight:400;line-height:1.15;margin:12px 0 20px}
+h2{font-size:var(--heading);line-height:1.3;margin:36px 0 16px}h3{font-size:1.15rem;margin:28px 0 12px}p{margin:0 0 18px}a{color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #986039;outline-offset:5px}
+.eyebrow{font-size:var(--small);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:var(--small);margin-top:24px}
+section{border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+figure{margin:24px 0 32px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure svg{display:block;width:100%;height:auto}
+figcaption{padding:14px 20px;background:white;font-size:var(--small);color:var(--muted);border-top:1px solid var(--line)}
+.prose{max-width:960px}.concepts{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;max-width:1100px}.concepts p{margin-bottom:22px}
+blockquote{margin:24px 0;padding:20px 24px;border-left:3px solid var(--accent);background:#edf3f1;max-width:960px}
+ul{padding-left:24px}li{margin:12px 0}table{width:100%;border-collapse:collapse;font-size:var(--small);margin:24px 0}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px}th{background:#edf3f1}
+.scope{font-size:var(--small);color:var(--muted);max-width:960px}footer{border-top:1px solid var(--line);padding-top:24px;margin-top:48px;color:var(--muted);font-size:var(--small)}
+@media(max-width:650px){main{padding-top:28px}.concepts{grid-template-columns:1fr}figure{margin-left:-8px;margin-right:-8px}th,td{padding:8px;overflow-wrap:anywhere}table{font-size:.8rem}}
+@media print{body{background:white}main{padding:0;max-width:none}nav{display:none}section{break-before:page}figure,blockquote{break-inside:avoid}a{color:inherit}h2,h3{break-after:avoid}p,li{orphans:3;widows:3}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow">AI Pedagogy</p>
+  <h1>The Human–AI Encounter</h1>
+  <p class="prose">Two diagrams, taken from the source document. The first names the cast.
+  The second splits the harness from the model by what each one can be relied upon to do.</p>
+  <nav>
+    <a href="index.html">← Index</a>
+    <a href="https://github.com/AptitudeCo/AI_pedagogy">Source</a>
+  </nav>
+</header>
+
+<section>
+  <h2>Diagram 1 — User, LLM, and harness</h2>
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="simple-title simple-desc">
+   <title id="simple-title">A user exchanges input and output with an LLM inside a harness</title>
+   <desc id="simple-desc">A human figure labeled User stands on the left. On the right, a teal circle labeled LLM sits inside a larger peach circle labeled Harness. One arrow points from the user toward the harness, and a second arrow points back toward the user.</desc>
+   <defs>
+    <marker id="simple-right" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+   </defs>
+   <rect width="1200" height="520" fill="#faf9f5"/>
+   <circle cx="875" cy="255" r="190" fill="#f3dfc9" stroke="#b88d66" stroke-width="2"/>
+   <circle cx="875" cy="270" r="123" fill="#c8e3e4" stroke="#79a9ae" stroke-width="2"/>
+   <text x="875" y="120" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" fill="#80532d">Harness</text>
+   <text x="875" y="281" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" fill="#226a70">LLM</text>
+   <g fill="none" stroke="#52696c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="240" cy="147" r="40" fill="#faf9f5"/>
+    <path d="M240 191 V295 M177 249 L240 212 L303 249 M240 295 L189 378 M240 295 L291 378"/>
+   </g>
+   <text x="240" y="438" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#243235">User</text>
+   <path d="M350 220 H678" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#simple-right)"/>
+   <path d="M678 290 H350" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#simple-right)"/>
+  </svg>
+    <figcaption></figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Diagram 2 — A functional approximation</h2>
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" role="img" aria-labelledby="approx-title approx-desc">
+   <title id="approx-title">User input modeled as stochastic, stochastic LLM generation, and deterministic harness operations</title>
+   <desc id="approx-desc">The user's input is modeled as stochastic. The LLM uses stochastic generation. The harness supplies deterministic operations. These are functional approximations, not claims about ultimate determinism or human agency being literal randomness.</desc>
+   <defs>
+    <marker id="approx-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+   </defs>
+   <rect width="1200" height="590" fill="#faf9f5"/>
+   <circle cx="875" cy="255" r="190" fill="#f3dfc9" stroke="#b88d66" stroke-width="2"/>
+   <circle cx="875" cy="285" r="120" fill="#c8e3e4" stroke="#79a9ae" stroke-width="2"/>
+   <text x="875" y="110" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" fill="#80532d">Harness</text>
+   <text x="875" y="144" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#80532d">Deterministic operations</text>
+   <text x="875" y="278" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" fill="#226a70">LLM</text>
+   <text x="875" y="314" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#226a70">Stochastic</text>
+   <text x="875" y="343" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#226a70">generation</text>
+   <g fill="none" stroke="#52696c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="240" cy="147" r="40" fill="#faf9f5"/>
+    <path d="M240 191 V295 M177 249 L240 212 L303 249 M240 295 L189 378 M240 295 L291 378"/>
+   </g>
+   <text x="240" y="426" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#243235">User</text>
+   <text x="240" y="462" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#52696c">Input modeled as stochastic</text>
+   <path d="M350 220 H678" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#approx-arrow)"/>
+   <path d="M678 290 H350" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#approx-arrow)"/>
+   <line x1="64" y1="502" x2="1136" y2="502" stroke="#d1d8d5"/>
+   <text x="600" y="538" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566366">A functional approximation</text>
+   <text x="600" y="567" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#566366">Not claims about ultimate determinism or human agency being literal randomness.</text>
+  </svg>
+    <figcaption>Stochastic: modeled probabilistically. Deterministic: the same complete inputs and conditions give the same result.</figcaption>
+  </figure>
+  <p class="scope">Diagram 2 is a functional approximation: it splits the harness into deterministic
+  operations and the model into stochastic generation. It is not a claim about ultimate determinism,
+  nor about human agency being literal randomness.</p>
+</section>
+
+<footer>
+  <p>Diagrams extracted verbatim from the source document — teal is the LLM, peach is the harness.</p>
+</footer>
+
+</main>
+</body>
+</html>
