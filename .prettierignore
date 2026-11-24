@@ -1,0 +1,6 @@
+# encounter.html is generated - do not reformat it.
+# Source of truth: Virtual flash drive\tools\extract-encounter-diagrams.py
+# Reformatting it here would drift the committed file from the generator's
+# output, and the next generator run would silently revert your changes.
+encounter.html
+index.html
