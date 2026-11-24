@@ -1,0 +1,53 @@
+<svg id="enc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" role="img" aria-labelledby="enc-title enc-desc">
+   <title id="enc-title">One shared activity between a user and an LLM inside a harness</title>
+   <desc id="enc-desc">An outer frame labeled One shared activity contains everything. At the top, the user is the origin of movement. An arrow labeled Input runs down from the user into the harness, which contains the LLM, a developed capacity exercised when prompted. An arrow labeled Output runs back up to the user. The loop between them is labeled Kinesis: initiate, generate, check, redirect.</desc>
+   <defs>
+    <marker id="enc-in" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#986039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="enc-out" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#226a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+     #enc text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #enc .serif{font-family:Georgia,'Times New Roman',serif;font-size:32px}
+     #enc .eye{font-size:18px;font-weight:700;letter-spacing:2px}
+     #enc .body{font-size:20px}
+     #enc .small{font-size:18px;fill:#566366}
+     #enc .warm{fill:#986039}
+     #enc .cool{fill:#226a70}
+    </style>
+   </defs>
+   <rect width="720" height="860" fill="#faf9f5"/>
+
+   <rect x="20" y="20" width="680" height="820" rx="18" fill="#ffffff" stroke="#52696c" stroke-width="2"/>
+   <text x="48" y="62" class="eye">ONE SHARED ACTIVITY</text>
+   <text x="48" y="92" class="small">The work is the whole exchange, not the output alone.</text>
+
+   <rect x="150" y="120" width="420" height="170" rx="12" fill="#fcf5ed" stroke="#d1b497" stroke-width="1.5"/>
+   <text x="178" y="158" class="eye warm">USER</text>
+   <text x="178" y="200" class="serif warm">Origin of movement</text>
+   <text x="178" y="236" class="body">Starts each turn; supplies purpose</text>
+   <text x="178" y="262" class="body">and judgment.</text>
+
+   <path d="M270 290 V436" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#enc-in)"/>
+   <path d="M450 440 V294" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#enc-out)"/>
+   <text x="250" y="348" text-anchor="end" class="eye warm">INPUT</text>
+   <text x="250" y="376" text-anchor="end" class="small">varies with</text>
+   <text x="250" y="400" text-anchor="end" class="small">the user's choices</text>
+   <text x="470" y="348" class="eye cool">OUTPUT</text>
+   <text x="470" y="376" class="small">varies from</text>
+   <text x="470" y="400" class="small">run to run</text>
+   <text x="360" y="348" text-anchor="middle" class="eye">KINESIS</text>
+   <text x="360" y="376" text-anchor="middle" class="small">movement</text>
+   <text x="360" y="400" text-anchor="middle" class="small">toward a goal</text>
+
+   <rect x="60" y="440" width="600" height="300" rx="14" fill="#f8ecdf" stroke="#b88d66" stroke-width="1.5"/>
+   <text x="88" y="480" class="eye" style="fill:#80532d">HARNESS</text>
+   <text x="88" y="508" class="small">Rule-governed: context · tools · memory · controls</text>
+
+   <rect x="150" y="535" width="420" height="175" rx="12" fill="#e7f1f1" stroke="#98b9bc" stroke-width="1.5"/>
+   <text x="178" y="573" class="eye cool">LLM</text>
+   <text x="178" y="615" class="serif cool">Developed capacity</text>
+   <text x="178" y="651" class="body">Exercised when prompted;</text>
+   <text x="178" y="677" class="body">moves within the turn.</text>
+
+   <text x="360" y="784" text-anchor="middle" font-size="22" font-weight="700">Initiate → Generate → Check → Redirect</text>
+   <text x="360" y="814" text-anchor="middle" class="small">Repeat until the goal is met.</text>
+  </svg>

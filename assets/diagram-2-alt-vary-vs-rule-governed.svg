@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="d2-title d2-desc">
+   <title id="d2-title">User input varies, LLM output varies, harness is rule-governed</title>
+   <desc id="d2-desc">The same layout as the first diagram. The user is labeled Input varies. The LLM is labeled Output varies. The harness is labeled Rule-governed.</desc>
+   <defs>
+    <marker id="d2-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+   </defs>
+   <rect width="720" height="380" fill="#faf9f5"/>
+   <circle cx="530" cy="185" r="155" fill="#f3dfc9" stroke="#b88d66" stroke-width="2"/>
+   <circle cx="530" cy="215" r="95" fill="#c8e3e4" stroke="#79a9ae" stroke-width="2"/>
+   <text x="530" y="74" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#80532d">Harness</text>
+   <text x="530" y="100" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#80532d">Rule-governed</text>
+   <text x="530" y="208" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#226a70">LLM</text>
+   <text x="530" y="238" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#226a70">Output varies</text>
+   <g fill="none" stroke="#52696c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="105" r="24" fill="#faf9f5"/>
+    <path d="M120 131 V200 M82 170 L120 146 L158 170 M120 200 L90 252 M120 200 L150 252"/>
+   </g>
+   <text x="120" y="296" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#243235">User</text>
+   <text x="120" y="324" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#52696c">Input varies</text>
+   <path d="M200 160 H372" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#d2-arrow)"/>
+   <path d="M372 210 H200" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#d2-arrow)"/>
+  </svg>

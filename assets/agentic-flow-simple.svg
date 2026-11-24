@@ -1,0 +1,55 @@
+<svg id="af1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="af1-title af1-desc">
+  <title id="af1-title">One round-trip with an agent you do not know is an agent</title>
+  <desc id="af1-desc">The user sends a message. Inside the harness, which contains the model, context is assembled and passed to the LLM. The LLM returns tokens. The harness may search or call tools without the user seeing, then displays one answer. One turn, no steering.</desc>
+  <defs>
+    <marker id="af1-warm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#986039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="af1-cool" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#226a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+     #af1 text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #af1 .serif{font-family:Georgia,'Times New Roman',serif;font-size:32px}
+     #af1 .eye{font-size:17px;font-weight:700;letter-spacing:2px}
+     #af1 .body{font-size:19px}
+     #af1 .small{font-size:17px;fill:#566366}
+     #af1 .tiny{font-size:15px;fill:#566366}
+     #af1 .warm{fill:#986039}
+     #af1 .cool{fill:#226a70}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#faf9f5"/>
+
+  <text x="600" y="38" text-anchor="middle" class="eye" fill="#5a686a">THE SIMPLE CASE</text>
+  <text x="600" y="84" text-anchor="middle" class="serif">One round-trip</text>
+  <text x="600" y="112" text-anchor="middle" class="small">You do not know it is an agent.</text>
+
+  <rect x="280" y="140" width="640" height="100" rx="12" fill="#fcf5ed" stroke="#c49a73" stroke-width="2"/>
+  <text x="306" y="174" class="eye warm">USER</text>
+  <text x="306" y="206" class="body warm">"my laptop flickers, I paid $2400.</text>
+  <text x="306" y="228" class="body warm">Can I return it?"</text>
+
+  <path d="M600 240 V288" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af1-warm)"/>
+  <text x="618" y="270" class="small warm">text</text>
+
+  <rect x="280" y="288" width="640" height="290" rx="12" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+  <text x="306" y="324" class="eye warm">HARNESS</text>
+
+  <path d="M306 430 H372" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af1-warm)"/>
+  <text x="306" y="410" class="small warm">context</text>
+
+  <circle cx="430" cy="430" r="48" fill="#f6fbfb" stroke="#79a9ae" stroke-width="3"/>
+  <text x="430" y="438" text-anchor="middle" class="body cool" font-weight="700">LLM</text>
+
+  <path d="M478 430 H540" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af1-cool)"/>
+  <text x="482" y="410" class="small cool">tokens</text>
+
+  <rect x="556" y="360" width="340" height="140" rx="10" fill="#fff7ef" stroke="#b88d66" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="578" y="398" class="tiny">· maybe searched</text>
+  <text x="578" y="424" class="tiny">· maybe called tools</text>
+  <text x="578" y="450" class="tiny">you never see it</text>
+
+  <text x="306" y="546" class="tiny">context · tools · memory · controls — assembled before the model is called</text>
+
+  <path d="M600 578 V636" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af1-cool)"/>
+  <text x="618" y="614" class="small cool">display</text>
+
+  <text x="600" y="676" text-anchor="middle" class="body">YOU read one answer. One turn. No steering.</text>
+</svg>

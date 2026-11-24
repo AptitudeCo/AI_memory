@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" role="img" aria-labelledby="behavior-title behavior-desc">
+      <title id="behavior-title">Mixed modes of behavior in a human–AI system</title>
+      <desc id="behavior-desc">The user contributes variable input. The LLM uses stochastic generation. The harness performs governed orchestration that can contain deterministic controls, conditional logic, and stateful processes. External resources have changing state and uncertain availability. The combined end-to-end encounter can vary.</desc>
+      <defs>
+        <marker id="beh-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        <style>#beh text{font-family:Arial,Helvetica,sans-serif;fill:#243235}#beh .eye{font-size:16px;font-weight:700;letter-spacing:1.8px}#beh .head{font-size:25px;font-weight:700}#beh .body{font-size:18px}#beh .small{font-size:16px;fill:#5a686a}</style>
+      </defs>
+      <g id="beh">
+        <rect width="1280" height="670" fill="#faf9f5"/>
+        <text x="48" y="52" class="eye" fill="#5a686a">A FUNCTIONAL APPROXIMATION</text>
+        <text x="48" y="94" font-family="Georgia,serif" font-size="36">Different parts contribute different kinds of variation</text>
+
+        <rect x="45" y="158" width="250" height="240" rx="16" fill="#fffaf5" stroke="#c49a73" stroke-width="2"/>
+        <text x="72" y="198" class="eye" fill="#986039">USER</text>
+        <text x="72" y="241" class="head">Variable input</text>
+        <text x="72" y="279" class="body">Purpose and wording</text>
+        <text x="72" y="308" class="body">change with the person,</text>
+        <text x="72" y="337" class="body">moment, and interpretation.</text>
+        <text x="72" y="376" class="small">Not “literal randomness.”</text>
+
+        <path d="M295 278 H355" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#beh-arrow)"/>
+
+        <rect x="356" y="158" width="250" height="240" rx="16" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+        <text x="383" y="198" class="eye" fill="#226a70">MODEL</text>
+        <text x="383" y="241" class="head">Stochastic generation</text>
+        <text x="383" y="279" class="body">Outputs are sampled from</text>
+        <text x="383" y="308" class="body">learned distributions and</text>
+        <text x="383" y="337" class="body">can differ across runs.</text>
+        <text x="383" y="376" class="small">Consistency ≠ correctness.</text>
+
+        <path d="M606 278 H666" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#beh-arrow)"/>
+
+        <rect x="667" y="134" width="300" height="288" rx="16" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+        <text x="694" y="174" class="eye" fill="#80532d">HARNESS</text>
+        <text x="694" y="217" class="head">Governed orchestration</text>
+        <text x="694" y="254" class="body">A mixed system containing:</text>
+        <circle cx="706" cy="287" r="4" fill="#986039"/><text x="720" y="293" class="body">deterministic controls</text>
+        <circle cx="706" cy="322" r="4" fill="#986039"/><text x="720" y="328" class="body">conditional routing</text>
+        <circle cx="706" cy="357" r="4" fill="#986039"/><text x="720" y="363" class="body">state and memory</text>
+        <circle cx="706" cy="392" r="4" fill="#986039"/><text x="720" y="398" class="body">tool and model calls</text>
+
+        <path d="M967 278 H1027" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#beh-arrow)"/>
+
+        <rect x="1028" y="158" width="207" height="240" rx="16" fill="#f7fafc" stroke="#8ea9bd" stroke-width="2"/>
+        <text x="1055" y="198" class="eye" fill="#3e6685">EXTERNAL WORLD</text>
+        <text x="1055" y="241" class="head">Changing state</text>
+        <text x="1055" y="279" class="body">Data, permissions,</text>
+        <text x="1055" y="308" class="body">availability, latency,</text>
+        <text x="1055" y="337" class="body">and side effects vary.</text>
+        <text x="1055" y="376" class="small">Results can become stale.</text>
+
+        <path d="M1130 422 V486 H168 V422" fill="none" stroke="#52696c" stroke-width="2.5" stroke-dasharray="7 7"/>
+        <rect x="190" y="482" width="900" height="112" rx="14" fill="#edf3f1" stroke="#a7bfba" stroke-width="1.5"/>
+        <text x="640" y="525" text-anchor="middle" class="eye" fill="#226a70">END-TO-END ENCOUNTER</text>
+        <text x="640" y="563" text-anchor="middle" class="head">Governed and testable—yet not guaranteed to repeat identically</text>
+        <text x="640" y="625" text-anchor="middle" class="small">Reliability comes from controls, evidence, evaluation, observability, and recovery—not from assuming the whole harness is deterministic.</text>
+      </g>
+    </svg>

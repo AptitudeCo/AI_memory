@@ -1,0 +1,89 @@
+<svg id="af3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="af3-title af3-desc">
+  <title id="af3-title">Agentic flow inside a planned, tested pipeline</title>
+  <desc id="af3-desc">A five-stage pipeline. Context is assembled by script. The model generates or plans, and retrieves or acts. Validation is scripted. A person judges and may redirect the run back to the model. Below the pipeline, quality is tested during every run and across runs after development.</desc>
+  <defs>
+    <marker id="af3-neutral" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="af3-warm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#986039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="af3-cool" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#226a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+     #af3 text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #af3 .serif{font-family:Georgia,'Times New Roman',serif;font-size:17px}
+     #af3 .big{font-family:Georgia,'Times New Roman',serif;font-size:28px}
+     #af3 .eye{font-size:15px;font-weight:700;letter-spacing:2px}
+     #af3 .body{font-size:17px}
+     #af3 .small{font-size:16px;fill:#566366}
+     #af3 .tiny{font-size:14px;fill:#566366}
+     #af3 .warm{fill:#986039}
+     #af3 .cool{fill:#226a70}
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#faf9f5"/>
+
+  <text x="600" y="34" text-anchor="middle" class="eye" fill="#5a686a">THE PLANNED CASE</text>
+  <text x="600" y="76" text-anchor="middle" class="big">Agentic flow inside a pipeline</text>
+  <text x="600" y="104" text-anchor="middle" class="small">Scripts where the work is known. The model where it is not. Gates in between.</text>
+
+  <rect x="40" y="128" width="1120" height="240" rx="14" fill="#ffffff" stroke="#d1d8d5" stroke-width="2"/>
+  <text x="66" y="158" class="eye" fill="#5a686a">THE PIPELINE</text>
+
+  <rect x="70" y="180" width="180" height="112" rx="12" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+  <text x="160" y="216" text-anchor="middle" class="serif">Assemble context</text>
+  <text x="160" y="244" text-anchor="middle" class="tiny">retrieval, formatting</text>
+  <text x="160" y="274" text-anchor="middle" class="eye warm">SCRIPTED</text>
+
+  <path d="M250 236 H293" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#af3-neutral)"/>
+
+  <rect x="295" y="180" width="180" height="112" rx="12" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+  <text x="385" y="216" text-anchor="middle" class="serif">Generate or plan</text>
+  <text x="385" y="244" text-anchor="middle" class="tiny">the model chooses</text>
+  <text x="385" y="274" text-anchor="middle" class="eye cool">AGENTIC</text>
+
+  <path d="M475 236 H518" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#af3-neutral)"/>
+
+  <rect x="520" y="180" width="180" height="112" rx="12" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+  <text x="610" y="216" text-anchor="middle" class="serif">Retrieve or act</text>
+  <text x="610" y="244" text-anchor="middle" class="tiny">tools, files, APIs</text>
+  <text x="610" y="274" text-anchor="middle" class="eye cool">AGENTIC</text>
+
+  <path d="M700 236 H743" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#af3-neutral)"/>
+
+  <rect x="745" y="180" width="180" height="112" rx="12" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+  <text x="835" y="216" text-anchor="middle" class="serif">Validate</text>
+  <text x="835" y="244" text-anchor="middle" class="tiny">schema, tests, oracle</text>
+  <text x="835" y="274" text-anchor="middle" class="eye warm">SCRIPTED</text>
+
+  <path d="M925 236 H968" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#af3-neutral)"/>
+
+  <rect x="970" y="180" width="180" height="112" rx="12" fill="#edf3f1" stroke="#52696c" stroke-width="2"/>
+  <text x="1060" y="216" text-anchor="middle" class="serif">Human judgment</text>
+  <text x="1060" y="244" text-anchor="middle" class="tiny">a person looks</text>
+  <text x="1060" y="274" text-anchor="middle" class="eye" fill="#52696c">HUMAN</text>
+
+  <path d="M1060 292 V326 H385 V296" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af3-warm)"/>
+  <text x="700" y="318" text-anchor="middle" class="small warm">redirect — the run goes round again</text>
+
+  <text x="40" y="392" class="eye" fill="#5a686a">QUALITY — TESTED DURING AND AFTER</text>
+
+  <rect x="40" y="400" width="1120" height="200" rx="14" fill="#ffffff" stroke="#d1d8d5" stroke-width="2" stroke-dasharray="8 5"/>
+
+  <path d="M835 368 V410 H320 V448" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af3-cool)"/>
+  <text x="852" y="398" class="small cool">every run</text>
+
+  <path d="M1000 368 V448" fill="none" stroke="#226a70" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#af3-cool)"/>
+  <text x="1017" y="404" class="small cool">across runs</text>
+
+  <rect x="70" y="450" width="500" height="126" rx="12" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+  <text x="94" y="480" class="eye cool">TESTED DURING</text>
+  <text x="94" y="510" class="tiny">· schema validation, allowed-action lists</text>
+  <text x="94" y="534" class="tiny">· an oracle that can fail</text>
+  <text x="94" y="558" class="tiny">· a failure redirects — it never passes silently</text>
+
+  <rect x="610" y="450" width="500" height="126" rx="12" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+  <text x="634" y="480" class="eye cool">TESTED AFTER</text>
+  <text x="634" y="510" class="tiny">· evaluate representative runs</text>
+  <text x="634" y="534" class="tiny">· record tool outcomes, tokens, cost</text>
+  <text x="634" y="558" class="tiny">· freshness, provenance, authorisation</text>
+
+  <text x="600" y="634" text-anchor="middle" class="body">Agentic flow is powerful in a pipeline — but only because the pipeline is planned,</text>
+  <text x="600" y="660" text-anchor="middle" class="body">and only for as long as it is tested.</text>
+</svg>

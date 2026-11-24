@@ -1,0 +1,72 @@
+<svg id="af2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="af2-title af2-desc">
+  <title id="af2-title">An agentic flow you can see and steer, and how it ends</title>
+  <desc id="af2-desc">Before the run, the user sets the context: system prompt, policy text, and which tools exist. The harness passes it to the LLM. The LLM calls a tool, the tool reads a file, and the result returns to the context. During the run, the user can approve, redirect, or supply what is missing. The loop ends in one of two ways: the goal is reached, or token generation stops. The model chooses which, and the harness cannot know in advance.</desc>
+  <defs>
+    <marker id="af2-warm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#986039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="af2-cool" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#226a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+     #af2 text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #af2 .serif{font-family:Georgia,'Times New Roman',serif;font-size:26px}
+     #af2 .eye{font-size:17px;font-weight:700;letter-spacing:2px}
+     #af2 .body{font-size:18px}
+     #af2 .small{font-size:17px;fill:#566366}
+     #af2 .tiny{font-size:15px;fill:#566366}
+     #af2 .warm{fill:#986039}
+     #af2 .cool{fill:#226a70}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#faf9f5"/>
+
+  <text x="600" y="36" text-anchor="middle" class="eye" fill="#5a686a">THE AWARE CASE</text>
+  <text x="600" y="80" text-anchor="middle" class="serif">You can see it, and you can steer it</text>
+  <text x="600" y="108" text-anchor="middle" class="small">The same three parts. The difference is who controls the context.</text>
+
+  <rect x="40" y="140" width="330" height="180" rx="12" fill="#fcf5ed" stroke="#c49a73" stroke-width="2"/>
+  <text x="64" y="176" class="eye warm">BEFORE</text>
+  <text x="64" y="208" class="serif" font-size="21">You set the context</text>
+  <text x="64" y="244" class="tiny">· system prompt</text>
+  <text x="64" y="268" class="tiny">· the policy text</text>
+  <text x="64" y="292" class="tiny">· which tools exist</text>
+
+  <path d="M370 230 H428" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af2-warm)"/>
+  <text x="376" y="216" class="tiny warm">context</text>
+
+  <rect x="430" y="140" width="370" height="390" rx="12" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+  <text x="456" y="176" class="eye warm">HARNESS</text>
+  <text x="456" y="202" class="tiny">rule-governed</text>
+
+  <circle cx="615" cy="280" r="56" fill="#f6fbfb" stroke="#79a9ae" stroke-width="3"/>
+  <text x="615" y="288" text-anchor="middle" class="body cool" font-weight="700">LLM</text>
+  <text x="615" y="312" text-anchor="middle" class="tiny cool">stochastic</text>
+
+  <path d="M615 336 V362" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af2-cool)"/>
+  <text x="634" y="356" class="tiny cool">chooses to stop</text>
+
+  <rect x="470" y="366" width="290" height="104" rx="10" fill="#e7f1f1" stroke="#79a9ae" stroke-width="2"/>
+  <text x="492" y="394" class="eye cool">THE LOOP ENDS</text>
+  <text x="492" y="422" class="tiny">· goal reached — the task is done</text>
+  <text x="492" y="446" class="tiny">· generation stops — the tokens end</text>
+
+  <text x="456" y="500" class="tiny">the model chooses which way it ends, and</text>
+  <text x="456" y="520" class="tiny">that is never knowable from the harness's side</text>
+
+  <path d="M671 280 H858" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af2-cool)"/>
+  <text x="686" y="262" class="tiny cool">call read_policy()</text>
+
+  <rect x="860" y="220" width="300" height="120" rx="12" fill="#f8ecdf" stroke="#c49a73" stroke-width="2"/>
+  <text x="884" y="256" class="eye warm">TOOL</text>
+  <text x="884" y="286" class="tiny">read_customer_story</text>
+  <text x="884" y="310" class="tiny">reads the file</text>
+
+  <path d="M1010 340 V400 H802" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af2-cool)"/>
+  <text x="890" y="392" class="small cool">result</text>
+
+  <rect x="40" y="380" width="330" height="180" rx="12" fill="#fffaf5" stroke="#c49a73" stroke-width="2"/>
+  <text x="64" y="416" class="eye warm">DURING</text>
+  <text x="64" y="446" class="serif" font-size="21">You intervene</text>
+  <text x="64" y="472" class="serif" font-size="21">while it runs</text>
+  <text x="64" y="506" class="tiny">· approve   · redirect ("wrong file")</text>
+  <text x="64" y="530" class="tiny">· supply what's missing</text>
+
+  <path d="M370 460 H428" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af2-warm)"/>
+</svg>

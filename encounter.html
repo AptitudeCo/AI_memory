@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Human–AI Encounter — Diagrams 1 &amp; 2</title>
-<meta name="description" content="The cast, and the functional split: a user exchanges input and output with an LLM inside a harness.">
+<title>The Human–AI Encounter</title>
+<meta name="description" content="Working with a model: the user, the LLM, and the harness that surrounds it.">
 <style>
-:root{color-scheme:light;--ink:#243235;--muted:#566366;--paper:#faf9f5;--line:#d1d8d5;--accent:#226a70;--base:clamp(1rem,.96rem + .2vw,1.125rem);--small:.875rem;--heading:clamp(1.5rem,1.2rem + 1vw,2rem)}
+:root{color-scheme:light;--ink:#243235;--muted:#566366;--paper:#faf9f5;--line:#d1d8d5;--accent:#226a70;--teal:var(--accent);--base:clamp(1rem,.96rem + .2vw,1.125rem);--small:.875rem;--heading:clamp(1.5rem,1.2rem + 1vw,2rem)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:var(--base);line-height:1.7}
 main{max-width:1440px;margin:auto;padding:48px clamp(20px,4vw,64px) 80px}
 header{max-width:900px;margin-bottom:40px}h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.1rem,1.3rem + 2.2vw,3.8rem);font-weight:400;line-height:1.15;margin:12px 0 20px}
@@ -23,7 +23,7 @@ ul{padding-left:24px}li{margin:12px 0}table{width:100%;border-collapse:collapse;
 .scope{font-size:var(--small);color:var(--muted);max-width:960px}footer{border-top:1px solid var(--line);padding-top:24px;margin-top:48px;color:var(--muted);font-size:var(--small)}
 @media(max-width:650px){main{padding-top:28px}.concepts{grid-template-columns:1fr}figure{margin-left:-8px;margin-right:-8px}th,td{padding:8px;overflow-wrap:anywhere}table{font-size:.8rem}}
 @media print{body{background:white}main{padding:0;max-width:none}nav{display:none}section{break-before:page}figure,blockquote{break-inside:avoid}a{color:inherit}h2,h3{break-after:avoid}p,li{orphans:3;widows:3}}
-</style>
+dl{margin:24px 0 0}dt{font-weight:700;margin-top:16px}dd{margin:2px 0 0}.intro{max-width:960px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}.card{padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:#fff}.card p:last-child{margin-bottom:0}.card.warm{border-color:#dec5aa;background:#fffaf5}.card.cool{border-color:#bad0d2;background:#f6fbfb}.card.sage{border-color:#c6d6ca;background:#f7faf7}.card.blue{border-color:#c8d8e5;background:#f7fafc}.kicker{display:block;margin-bottom:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}.callout{margin:24px 0;padding:20px 24px;border-left:4px solid var(--teal);background:#edf3f1;max-width:980px}.callout p:last-child{margin-bottom:0}.pipeline{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:24px 0;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:12px}.pipeline span{padding:7px 10px;border-radius:7px;background:#f0f3f2;font-size:.88rem;font-weight:700}.pipeline b{color:var(--warm)}.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;max-width:1100px}.defs p{margin-bottom:20px}.note{font-size:var(--small);color:var(--muted);max-width:1000px}.grid,.defs{grid-template-columns:1fr}.pipeline{align-items:stretch}.pipeline b{display:none}figure,.card,.callout,table{break-inside:avoid;box-shadow:none}@media(max-width:760px){main{padding-top:30px}.grid,.defs{grid-template-columns:1fr}figure{margin-left:-8px;margin-right:-8px;border-radius:10px}.thesis{grid-template-columns:1fr}.thesis .mark{display:none}table{display:block;overflow-x:auto;white-space:normal}.pipeline{align-items:stretch}.pipeline b{display:none}}@media print{body{background:#fff}main{padding:0;max-width:none}nav,.skip{display:none}section{break-before:page}figure,.card,.callout,table{break-inside:avoid;box-shadow:none}a{color:inherit}h2,h3{break-after:avoid}p,li{orphans:3;widows:3}}</style>
 </head>
 <body>
 <main>
@@ -31,18 +31,18 @@ ul{padding-left:24px}li{margin:12px 0}table{width:100%;border-collapse:collapse;
 <header>
   <p class="eyebrow">AI Pedagogy</p>
   <h1>The Human–AI Encounter</h1>
-  <p class="prose">Two diagrams, taken from the source document. The first names the cast.
-  The second splits the harness from the model by what each one can be relied upon to do.</p>
+  <p class="prose">You never work with a model alone. You work with a model inside a harness: the context, tools, memory, and controls around it. You make the first move of each turn; the model moves within it.</p>
   <nav>
     <a href="index.html">← Index</a>
     <a href="https://github.com/AptitudeCo/AI_pedagogy">Source</a>
   </nav>
 </header>
 
-<section>
-  <h2>Diagram 1 — User, LLM, and harness</h2>
-  <figure>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="simple-title simple-desc">
+<section id="diagram-1-user-llm-and-harness">
+ <h2>Diagram 1 — User, LLM, and harness</h2>
+ <p>A user exchanges input and output with an LLM inside a harness.</p>
+ <figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="simple-title simple-desc">
    <title id="simple-title">A user exchanges input and output with an LLM inside a harness</title>
    <desc id="simple-desc">A human figure labeled User stands on the left. On the right, a teal circle labeled LLM sits inside a larger peach circle labeled Harness. One arrow points from the user toward the harness, and a second arrow points back toward the user.</desc>
    <defs>
@@ -61,14 +61,16 @@ ul{padding-left:24px}li{margin:12px 0}table{width:100%;border-collapse:collapse;
    <path d="M350 220 H678" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#simple-right)"/>
    <path d="M678 290 H350" fill="none" stroke="#52696c" stroke-width="4" marker-end="url(#simple-right)"/>
   </svg>
-    <figcaption></figcaption>
-  </figure>
+  <figcaption></figcaption>
+ </figure>
+
 </section>
 
-<section>
-  <h2>Diagram 2 — A functional approximation</h2>
-  <figure>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" role="img" aria-labelledby="approx-title approx-desc">
+<section id="diagram-2-a-functional-approximation">
+ <h2>Diagram 2 — A functional approximation</h2>
+ <p>The harness split into deterministic operations; the model into stochastic generation; the input modelled as stochastic.</p>
+ <figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" role="img" aria-labelledby="approx-title approx-desc">
    <title id="approx-title">User input modeled as stochastic, stochastic LLM generation, and deterministic harness operations</title>
    <desc id="approx-desc">The user's input is modeled as stochastic. The LLM uses stochastic generation. The harness supplies deterministic operations. These are functional approximations, not claims about ultimate determinism or human agency being literal randomness.</desc>
    <defs>
@@ -94,15 +96,509 @@ ul{padding-left:24px}li{margin:12px 0}table{width:100%;border-collapse:collapse;
    <text x="600" y="538" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566366">A functional approximation</text>
    <text x="600" y="567" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#566366">Not claims about ultimate determinism or human agency being literal randomness.</text>
   </svg>
-    <figcaption>Stochastic: modeled probabilistically. Deterministic: the same complete inputs and conditions give the same result.</figcaption>
+  <figcaption>Stochastic: modeled probabilistically. Deterministic: the same complete inputs and conditions give the same result.</figcaption>
+ </figure>
+
+ <p class="scope">A functional approximation: the harness is split into deterministic operations and the model into stochastic generation. It is not a claim about ultimate determinism, nor about human agency being literal randomness.</p>
+</section>
+
+<section id="how-each-part-behaves">
+ <h2>How each part behaves</h2>
+ <p>The same picture, with one label added to each part. Two parts vary; one follows rules.</p>
+<p class="scope">Two vocabularies for one split:</p>
+ <table>
+  <thead><tr><th>Diagram 2</th><th>The alternative</th><th>What it means</th></tr></thead>
+  <tbody>
+  <tr><td>Deterministic operations</td><td>Rule-governed</td><td>The harness follows rules. <em>Rule-governed is not the same as wholly deterministic</em> — some harness operations are exactly repeatable, others are not.</td></tr>
+  <tr><td>Stochastic generation</td><td>Output varies</td><td>The model's contribution has a probabilistic element: the same input can give a different output.</td></tr>
+  <tr><td>Input modeled as stochastic</td><td>Input varies</td><td>The input is treated as a variable we do not control. A modelling choice, not a claim that people are random.</td></tr>
+  </tbody>
+ </table>
+ <figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="d2-title d2-desc">
+   <title id="d2-title">User input varies, LLM output varies, harness is rule-governed</title>
+   <desc id="d2-desc">The same layout as the first diagram. The user is labeled Input varies. The LLM is labeled Output varies. The harness is labeled Rule-governed.</desc>
+   <defs>
+    <marker id="d2-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+   </defs>
+   <rect width="720" height="380" fill="#faf9f5"/>
+   <circle cx="530" cy="185" r="155" fill="#f3dfc9" stroke="#b88d66" stroke-width="2"/>
+   <circle cx="530" cy="215" r="95" fill="#c8e3e4" stroke="#79a9ae" stroke-width="2"/>
+   <text x="530" y="74" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#80532d">Harness</text>
+   <text x="530" y="100" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#80532d">Rule-governed</text>
+   <text x="530" y="208" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#226a70">LLM</text>
+   <text x="530" y="238" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#226a70">Output varies</text>
+   <g fill="none" stroke="#52696c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="105" r="24" fill="#faf9f5"/>
+    <path d="M120 131 V200 M82 170 L120 146 L158 170 M120 200 L90 252 M120 200 L150 252"/>
+   </g>
+   <text x="120" y="296" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#243235">User</text>
+   <text x="120" y="324" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#52696c">Input varies</text>
+   <path d="M200 160 H372" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#d2-arrow)"/>
+   <path d="M372 210 H200" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#d2-arrow)"/>
+  </svg>
+  <figcaption>"Varies" means the contribution has a probabilistic element: the same input can give a different output, and the same user can ask differently. Consistent is not the same as correct, so check either way.</figcaption>
+ </figure>
+<p class="scope"><strong>Alternative version</strong> of Diagram 2 — the same layout, relabelled.</p>
+</section>
+
+<section id="mixed-modes">
+  <h2>Mixed modes of behavior — governed does not mean wholly deterministic</h2>
+  <p class="intro">The harness can contain deterministic controls, but it should not be labeled deterministic as a whole. End-to-end behavior can vary because it includes model generation, user choices, retrieved evidence, changing external state, tool routing, network conditions, memory, permissions, and failures.</p>
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" role="img" aria-labelledby="behavior-title behavior-desc">
+      <title id="behavior-title">Mixed modes of behavior in a human–AI system</title>
+      <desc id="behavior-desc">The user contributes variable input. The LLM uses stochastic generation. The harness performs governed orchestration that can contain deterministic controls, conditional logic, and stateful processes. External resources have changing state and uncertain availability. The combined end-to-end encounter can vary.</desc>
+      <defs>
+        <marker id="beh-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        <style>#beh text{font-family:Arial,Helvetica,sans-serif;fill:#243235}#beh .eye{font-size:16px;font-weight:700;letter-spacing:1.8px}#beh .head{font-size:25px;font-weight:700}#beh .body{font-size:18px}#beh .small{font-size:16px;fill:#5a686a}</style>
+      </defs>
+      <g id="beh">
+        <rect width="1280" height="670" fill="#faf9f5"/>
+        <text x="48" y="52" class="eye" fill="#5a686a">A FUNCTIONAL APPROXIMATION</text>
+        <text x="48" y="94" font-family="Georgia,serif" font-size="36">Different parts contribute different kinds of variation</text>
+
+        <rect x="45" y="158" width="250" height="240" rx="16" fill="#fffaf5" stroke="#c49a73" stroke-width="2"/>
+        <text x="72" y="198" class="eye" fill="#986039">USER</text>
+        <text x="72" y="241" class="head">Variable input</text>
+        <text x="72" y="279" class="body">Purpose and wording</text>
+        <text x="72" y="308" class="body">change with the person,</text>
+        <text x="72" y="337" class="body">moment, and interpretation.</text>
+        <text x="72" y="376" class="small">Not “literal randomness.”</text>
+
+        <path d="M295 278 H355" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#beh-arrow)"/>
+
+        <rect x="356" y="158" width="250" height="240" rx="16" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+        <text x="383" y="198" class="eye" fill="#226a70">MODEL</text>
+        <text x="383" y="241" class="head">Stochastic generation</text>
+        <text x="383" y="279" class="body">Outputs are sampled from</text>
+        <text x="383" y="308" class="body">learned distributions and</text>
+        <text x="383" y="337" class="body">can differ across runs.</text>
+        <text x="383" y="376" class="small">Consistency ≠ correctness.</text>
+
+        <path d="M606 278 H666" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#beh-arrow)"/>
+
+        <rect x="667" y="134" width="300" height="288" rx="16" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+        <text x="694" y="174" class="eye" fill="#80532d">HARNESS</text>
+        <text x="694" y="217" class="head">Governed orchestration</text>
+        <text x="694" y="254" class="body">A mixed system containing:</text>
+        <circle cx="706" cy="287" r="4" fill="#986039"/><text x="720" y="293" class="body">deterministic controls</text>
+        <circle cx="706" cy="322" r="4" fill="#986039"/><text x="720" y="328" class="body">conditional routing</text>
+        <circle cx="706" cy="357" r="4" fill="#986039"/><text x="720" y="363" class="body">state and memory</text>
+        <circle cx="706" cy="392" r="4" fill="#986039"/><text x="720" y="398" class="body">tool and model calls</text>
+
+        <path d="M967 278 H1027" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#beh-arrow)"/>
+
+        <rect x="1028" y="158" width="207" height="240" rx="16" fill="#f7fafc" stroke="#8ea9bd" stroke-width="2"/>
+        <text x="1055" y="198" class="eye" fill="#3e6685">EXTERNAL WORLD</text>
+        <text x="1055" y="241" class="head">Changing state</text>
+        <text x="1055" y="279" class="body">Data, permissions,</text>
+        <text x="1055" y="308" class="body">availability, latency,</text>
+        <text x="1055" y="337" class="body">and side effects vary.</text>
+        <text x="1055" y="376" class="small">Results can become stale.</text>
+
+        <path d="M1130 422 V486 H168 V422" fill="none" stroke="#52696c" stroke-width="2.5" stroke-dasharray="7 7"/>
+        <rect x="190" y="482" width="900" height="112" rx="14" fill="#edf3f1" stroke="#a7bfba" stroke-width="1.5"/>
+        <text x="640" y="525" text-anchor="middle" class="eye" fill="#226a70">END-TO-END ENCOUNTER</text>
+        <text x="640" y="563" text-anchor="middle" class="head">Governed and testable—yet not guaranteed to repeat identically</text>
+        <text x="640" y="625" text-anchor="middle" class="small">Reliability comes from controls, evidence, evaluation, observability, and recovery—not from assuming the whole harness is deterministic.</text>
+      </g>
+    </svg>
+    <figcaption>“Deterministic” applies only to a bounded operation when the same complete inputs and conditions produce the same result. A schema validator or access-control rule may meet that description; a full harness that retrieves live data, calls tools, uses memory, and invokes a model usually does not.</figcaption>
   </figure>
-  <p class="scope">Diagram 2 is a functional approximation: it splits the harness into deterministic
-  operations and the model into stochastic generation. It is not a claim about ultimate determinism,
-  nor about human agency being literal randomness.</p>
+  <div class="callout">
+    <p><strong>Use the precise formulation:</strong> the harness is <em>rule-governed</em> or <em>governed orchestration</em>. It can contain deterministic operations where repeatability matters, while the system as a whole remains contingent on probabilistic generation and changing conditions.</p>
+  </div>
+  <table>
+    <thead><tr><th>Element</th><th>Useful characterization</th><th>Reliability strategy</th></tr></thead>
+    <tbody>
+      <tr><td>User contribution</td><td>Situated and variable; shaped by intention, knowledge, and phrasing.</td><td>Clarify goals, surface assumptions, and support review and redirection.</td></tr>
+      <tr><td>Model generation</td><td>Stochastic and learned; capable but fallible.</td><td>Ground with evidence, constrain formats, evaluate outputs, and use fit-for-purpose models.</td></tr>
+      <tr><td>Harness</td><td>Governed, stateful orchestration; a mixture of rules, code, models, tools, and integrations.</td><td>Apply permissions, validation, logging, retries, fallbacks, tests, and human approval where needed.</td></tr>
+      <tr><td>External resources</td><td>Dynamic systems with changing data, availability, and side effects.</td><td>Check freshness, provenance, authorization, transaction outcomes, and failure modes.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="the-whole-encounter">
+ <h2>The whole encounter</h2>
+ <p>Now add the movement between the parts, and a frame around all of it.</p>
+ <figure>
+  <svg id="enc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" role="img" aria-labelledby="enc-title enc-desc">
+   <title id="enc-title">One shared activity between a user and an LLM inside a harness</title>
+   <desc id="enc-desc">An outer frame labeled One shared activity contains everything. At the top, the user is the origin of movement. An arrow labeled Input runs down from the user into the harness, which contains the LLM, a developed capacity exercised when prompted. An arrow labeled Output runs back up to the user. The loop between them is labeled Kinesis: initiate, generate, check, redirect.</desc>
+   <defs>
+    <marker id="enc-in" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#986039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="enc-out" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#226a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+     #enc text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #enc .serif{font-family:Georgia,'Times New Roman',serif;font-size:32px}
+     #enc .eye{font-size:18px;font-weight:700;letter-spacing:2px}
+     #enc .body{font-size:20px}
+     #enc .small{font-size:18px;fill:#566366}
+     #enc .warm{fill:#986039}
+     #enc .cool{fill:#226a70}
+    </style>
+   </defs>
+   <rect width="720" height="860" fill="#faf9f5"/>
+
+   <rect x="20" y="20" width="680" height="820" rx="18" fill="#ffffff" stroke="#52696c" stroke-width="2"/>
+   <text x="48" y="62" class="eye">ONE SHARED ACTIVITY</text>
+   <text x="48" y="92" class="small">The work is the whole exchange, not the output alone.</text>
+
+   <rect x="150" y="120" width="420" height="170" rx="12" fill="#fcf5ed" stroke="#d1b497" stroke-width="1.5"/>
+   <text x="178" y="158" class="eye warm">USER</text>
+   <text x="178" y="200" class="serif warm">Origin of movement</text>
+   <text x="178" y="236" class="body">Starts each turn; supplies purpose</text>
+   <text x="178" y="262" class="body">and judgment.</text>
+
+   <path d="M270 290 V436" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#enc-in)"/>
+   <path d="M450 440 V294" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#enc-out)"/>
+   <text x="250" y="348" text-anchor="end" class="eye warm">INPUT</text>
+   <text x="250" y="376" text-anchor="end" class="small">varies with</text>
+   <text x="250" y="400" text-anchor="end" class="small">the user's choices</text>
+   <text x="470" y="348" class="eye cool">OUTPUT</text>
+   <text x="470" y="376" class="small">varies from</text>
+   <text x="470" y="400" class="small">run to run</text>
+   <text x="360" y="348" text-anchor="middle" class="eye">KINESIS</text>
+   <text x="360" y="376" text-anchor="middle" class="small">movement</text>
+   <text x="360" y="400" text-anchor="middle" class="small">toward a goal</text>
+
+   <rect x="60" y="440" width="600" height="300" rx="14" fill="#f8ecdf" stroke="#b88d66" stroke-width="1.5"/>
+   <text x="88" y="480" class="eye" style="fill:#80532d">HARNESS</text>
+   <text x="88" y="508" class="small">Rule-governed: context · tools · memory · controls</text>
+
+   <rect x="150" y="535" width="420" height="175" rx="12" fill="#e7f1f1" stroke="#98b9bc" stroke-width="1.5"/>
+   <text x="178" y="573" class="eye cool">LLM</text>
+   <text x="178" y="615" class="serif cool">Developed capacity</text>
+   <text x="178" y="651" class="body">Exercised when prompted;</text>
+   <text x="178" y="677" class="body">moves within the turn.</text>
+
+   <text x="360" y="784" text-anchor="middle" font-size="22" font-weight="700">Initiate → Generate → Check → Redirect</text>
+   <text x="360" y="814" text-anchor="middle" class="small">Repeat until the goal is met.</text>
+  </svg>
+  <figcaption></figcaption>
+ </figure>
+
+ <dl>
+  <dt>User: origin of movement</dt>
+  <dd>You begin each turn and decide where it goes next.</dd>
+  <dt>Model: developed capacity</dt>
+  <dd>A trained ability at rest, like a skill someone has but is not using until asked.</dd>
+  <dt>Harness: rule-governed structure</dt>
+  <dd>The part that behaves the same way each time. Reliability belongs here.</dd>
+  <dt>Kinesis: the movement itself</dt>
+  <dd>The loop of turns heading toward a goal, not a property of either party.</dd>
+ </dl>
+ <blockquote>
+  <p>Aristotle's example is teaching and learning: not two events but one activity, seen from two sides (<cite>Physics</cite> III.3). Working with a model is the same. Judge the encounter, not the model in isolation.</p>
+ </blockquote>
+</section>
+
+<section id="model-size-and-harness-scope">
+ <h2>Model size and harness scope</h2>
+ <p>A small or large model can sit inside a compact or extensive harness. When results fall short, ask which of the two is the limit.</p>
+ <figure>
+  <svg id="sc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 580" role="img" aria-labelledby="sc-title sc-desc">
+   <title id="sc-title">Four combinations of model size and harness scope</title>
+   <desc id="sc-desc">A two-by-two grid. Columns are compact harness and extensive harness. Rows are small LLM and large LLM. Teal circles are models; peach rings are harnesses. Each model size appears with each harness scope.</desc>
+   <defs>
+    <style>
+     #sc text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #sc .m{fill:#c8e3e4;stroke:#79a9ae;stroke-width:1.5}
+     #sc .h{fill:#f3dfc9;stroke:#b88d66;stroke-width:1.5}
+     #sc .head{font-size:20px;font-weight:700;text-anchor:middle}
+     #sc .row{font-size:22px;font-weight:700}
+     #sc .lab{font-size:18px;font-weight:700;fill:#226a70;text-anchor:middle}
+    </style>
+   </defs>
+   <rect width="720" height="580" fill="#faf9f5"/>
+   <text x="295" y="48" class="head">Compact harness</text>
+   <text x="565" y="48" class="head">Extensive harness</text>
+   <text x="24" y="186" class="row">Small</text>
+   <text x="24" y="214" class="row">LLM</text>
+   <text x="24" y="431" class="row">Large</text>
+   <text x="24" y="459" class="row">LLM</text>
+
+   <rect x="160" y="70" width="540" height="490" rx="14" fill="#ffffff" stroke="#d1d8d5"/>
+   <line x1="430" y1="70" x2="430" y2="560" stroke="#d1d8d5"/>
+   <line x1="160" y1="315" x2="700" y2="315" stroke="#d1d8d5"/>
+
+   <circle cx="295" cy="192" r="52" class="h"/>
+   <circle cx="295" cy="192" r="40" class="m"/>
+   <text x="295" y="198" class="lab">LLM</text>
+
+   <circle cx="565" cy="192" r="90" class="h"/>
+   <circle cx="565" cy="192" r="40" class="m"/>
+   <text x="565" y="198" class="lab">LLM</text>
+
+   <circle cx="295" cy="437" r="82" class="h"/>
+   <circle cx="295" cy="437" r="70" class="m"/>
+   <text x="295" y="443" class="lab">LLM</text>
+
+   <circle cx="565" cy="437" r="112" class="h"/>
+   <circle cx="565" cy="437" r="70" class="m"/>
+   <text x="565" y="443" class="lab">LLM</text>
+  </svg>
+  <figcaption>Teal is the LLM; peach is the harness. Sizes are schematic. The two can be combined freely, but they interact: a stronger model often needs less scaffolding, and an extensive harness needs a model able to use it.</figcaption>
+ </figure>
+
+</section>
+
+<section id="practice">
+  <h2>Practical implications for design and teaching</h2>
+  <div class="pipeline" aria-label="A reliable interaction cycle">
+    <span>Clarify purpose</span><b aria-hidden="true">→</b><span>Assemble context</span><b aria-hidden="true">→</b><span>Generate or plan</span><b aria-hidden="true">→</b><span>Retrieve or act</span><b aria-hidden="true">→</b><span>Validate</span><b aria-hidden="true">→</b><span>Human judgment</span><b aria-hidden="true">→</b><span>Redirect</span>
+  </div>
+  <div class="grid">
+    <article class="card"><span class="kicker">Teach the system, not only the model</span><h3>Make mediation visible</h3><p>Show learners which context was supplied, which tools were available, what evidence was retrieved, what permissions applied, and where the result came from.</p></article>
+    <article class="card"><span class="kicker">Place reliability deliberately</span><h3>Use bounded controls</h3><p>Put access checks, schema validation, allowed-action lists, transaction confirmation, provenance capture, and other repeatable safeguards in the harness.</p></article>
+    <article class="card"><span class="kicker">Design for variation</span><h3>Observe, test, and recover</h3><p>Evaluate representative runs, record tool outcomes, handle stale or missing data, set timeouts and retries, provide fallbacks, and make failures legible.</p></article>
+    <article class="card"><span class="kicker">Keep judgment in the encounter</span><h3>Match oversight to consequence</h3><p>Require human review or approval when ambiguity, risk, or irreversible external action makes autonomous execution inappropriate.</p></article>
+  </div>
+  <div class="callout">
+    <p><strong>Pedagogical summary:</strong> Do not ask only, “What can this model do?” Ask, “What encounter has been designed—between which people, through what harness, with access to which resources, under what constraints, and with what means of checking and redirecting the work?”</p>
+  </div>
+  <p class="note">This is a conceptual framework for teaching and design, not a technical specification. “Harness” is used broadly for the software and operational structure that surrounds model use; actual architectures distribute these functions in different ways.</p>
+</section>
+
+<section id="agentic-flow">
+ <h2>Being aware of Agentic Flow</h2>
+ <p>The same three parts, used two ways. In the first, the agentic machinery may be running and you never see it. In the second, you can watch it and steer it.</p>
+ <figure>
+  <svg id="af1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="af1-title af1-desc">
+  <title id="af1-title">One round-trip with an agent you do not know is an agent</title>
+  <desc id="af1-desc">The user sends a message. Inside the harness, which contains the model, context is assembled and passed to the LLM. The LLM returns tokens. The harness may search or call tools without the user seeing, then displays one answer. One turn, no steering.</desc>
+  <defs>
+    <marker id="af1-warm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#986039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="af1-cool" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#226a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+     #af1 text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #af1 .serif{font-family:Georgia,'Times New Roman',serif;font-size:32px}
+     #af1 .eye{font-size:17px;font-weight:700;letter-spacing:2px}
+     #af1 .body{font-size:19px}
+     #af1 .small{font-size:17px;fill:#566366}
+     #af1 .tiny{font-size:15px;fill:#566366}
+     #af1 .warm{fill:#986039}
+     #af1 .cool{fill:#226a70}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#faf9f5"/>
+
+  <text x="600" y="38" text-anchor="middle" class="eye" fill="#5a686a">THE SIMPLE CASE</text>
+  <text x="600" y="84" text-anchor="middle" class="serif">One round-trip</text>
+  <text x="600" y="112" text-anchor="middle" class="small">You do not know it is an agent.</text>
+
+  <rect x="280" y="140" width="640" height="100" rx="12" fill="#fcf5ed" stroke="#c49a73" stroke-width="2"/>
+  <text x="306" y="174" class="eye warm">USER</text>
+  <text x="306" y="206" class="body warm">"my laptop flickers, I paid $2400.</text>
+  <text x="306" y="228" class="body warm">Can I return it?"</text>
+
+  <path d="M600 240 V288" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af1-warm)"/>
+  <text x="618" y="270" class="small warm">text</text>
+
+  <rect x="280" y="288" width="640" height="290" rx="12" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+  <text x="306" y="324" class="eye warm">HARNESS</text>
+
+  <path d="M306 430 H372" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af1-warm)"/>
+  <text x="306" y="410" class="small warm">context</text>
+
+  <circle cx="430" cy="430" r="48" fill="#f6fbfb" stroke="#79a9ae" stroke-width="3"/>
+  <text x="430" y="438" text-anchor="middle" class="body cool" font-weight="700">LLM</text>
+
+  <path d="M478 430 H540" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af1-cool)"/>
+  <text x="482" y="410" class="small cool">tokens</text>
+
+  <rect x="556" y="360" width="340" height="140" rx="10" fill="#fff7ef" stroke="#b88d66" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="578" y="398" class="tiny">· maybe searched</text>
+  <text x="578" y="424" class="tiny">· maybe called tools</text>
+  <text x="578" y="450" class="tiny">you never see it</text>
+
+  <text x="306" y="546" class="tiny">context · tools · memory · controls — assembled before the model is called</text>
+
+  <path d="M600 578 V636" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af1-cool)"/>
+  <text x="618" y="614" class="small cool">display</text>
+
+  <text x="600" y="676" text-anchor="middle" class="body">YOU read one answer. One turn. No steering.</text>
+</svg>
+
+  <figcaption>The simple case: one round-trip. The harness may search or call tools; you see a single answer and nothing else.</figcaption>
+ </figure>
+ <figure>
+  <svg id="af2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="af2-title af2-desc">
+  <title id="af2-title">An agentic flow you can see and steer, and how it ends</title>
+  <desc id="af2-desc">Before the run, the user sets the context: system prompt, policy text, and which tools exist. The harness passes it to the LLM. The LLM calls a tool, the tool reads a file, and the result returns to the context. During the run, the user can approve, redirect, or supply what is missing. The loop ends in one of two ways: the goal is reached, or token generation stops. The model chooses which, and the harness cannot know in advance.</desc>
+  <defs>
+    <marker id="af2-warm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#986039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="af2-cool" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#226a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+     #af2 text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #af2 .serif{font-family:Georgia,'Times New Roman',serif;font-size:26px}
+     #af2 .eye{font-size:17px;font-weight:700;letter-spacing:2px}
+     #af2 .body{font-size:18px}
+     #af2 .small{font-size:17px;fill:#566366}
+     #af2 .tiny{font-size:15px;fill:#566366}
+     #af2 .warm{fill:#986039}
+     #af2 .cool{fill:#226a70}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#faf9f5"/>
+
+  <text x="600" y="36" text-anchor="middle" class="eye" fill="#5a686a">THE AWARE CASE</text>
+  <text x="600" y="80" text-anchor="middle" class="serif">You can see it, and you can steer it</text>
+  <text x="600" y="108" text-anchor="middle" class="small">The same three parts. The difference is who controls the context.</text>
+
+  <rect x="40" y="140" width="330" height="180" rx="12" fill="#fcf5ed" stroke="#c49a73" stroke-width="2"/>
+  <text x="64" y="176" class="eye warm">BEFORE</text>
+  <text x="64" y="208" class="serif" font-size="21">You set the context</text>
+  <text x="64" y="244" class="tiny">· system prompt</text>
+  <text x="64" y="268" class="tiny">· the policy text</text>
+  <text x="64" y="292" class="tiny">· which tools exist</text>
+
+  <path d="M370 230 H428" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af2-warm)"/>
+  <text x="376" y="216" class="tiny warm">context</text>
+
+  <rect x="430" y="140" width="370" height="390" rx="12" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+  <text x="456" y="176" class="eye warm">HARNESS</text>
+  <text x="456" y="202" class="tiny">rule-governed</text>
+
+  <circle cx="615" cy="280" r="56" fill="#f6fbfb" stroke="#79a9ae" stroke-width="3"/>
+  <text x="615" y="288" text-anchor="middle" class="body cool" font-weight="700">LLM</text>
+  <text x="615" y="312" text-anchor="middle" class="tiny cool">stochastic</text>
+
+  <path d="M615 336 V362" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af2-cool)"/>
+  <text x="634" y="356" class="tiny cool">chooses to stop</text>
+
+  <rect x="470" y="366" width="290" height="104" rx="10" fill="#e7f1f1" stroke="#79a9ae" stroke-width="2"/>
+  <text x="492" y="394" class="eye cool">THE LOOP ENDS</text>
+  <text x="492" y="422" class="tiny">· goal reached — the task is done</text>
+  <text x="492" y="446" class="tiny">· generation stops — the tokens end</text>
+
+  <text x="456" y="500" class="tiny">the model chooses which way it ends, and</text>
+  <text x="456" y="520" class="tiny">that is never knowable from the harness's side</text>
+
+  <path d="M671 280 H858" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af2-cool)"/>
+  <text x="686" y="262" class="tiny cool">call read_policy()</text>
+
+  <rect x="860" y="220" width="300" height="120" rx="12" fill="#f8ecdf" stroke="#c49a73" stroke-width="2"/>
+  <text x="884" y="256" class="eye warm">TOOL</text>
+  <text x="884" y="286" class="tiny">read_customer_story</text>
+  <text x="884" y="310" class="tiny">reads the file</text>
+
+  <path d="M1010 340 V400 H802" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af2-cool)"/>
+  <text x="890" y="392" class="small cool">result</text>
+
+  <rect x="40" y="380" width="330" height="180" rx="12" fill="#fffaf5" stroke="#c49a73" stroke-width="2"/>
+  <text x="64" y="416" class="eye warm">DURING</text>
+  <text x="64" y="446" class="serif" font-size="21">You intervene</text>
+  <text x="64" y="472" class="serif" font-size="21">while it runs</text>
+  <text x="64" y="506" class="tiny">· approve   · redirect ("wrong file")</text>
+  <text x="64" y="530" class="tiny">· supply what's missing</text>
+
+  <path d="M370 460 H428" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af2-warm)"/>
+</svg>
+
+  <figcaption>The aware case: you set the context before the run, and can approve, redirect, or supply what is missing while it is still running.</figcaption>
+ </figure>
+ <figure>
+  <svg id="af3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="af3-title af3-desc">
+  <title id="af3-title">Agentic flow inside a planned, tested pipeline</title>
+  <desc id="af3-desc">A five-stage pipeline. Context is assembled by script. The model generates or plans, and retrieves or acts. Validation is scripted. A person judges and may redirect the run back to the model. Below the pipeline, quality is tested during every run and across runs after development.</desc>
+  <defs>
+    <marker id="af3-neutral" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#52696c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="af3-warm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#986039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="af3-cool" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#226a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+     #af3 text{font-family:Arial,Helvetica,sans-serif;fill:#243235}
+     #af3 .serif{font-family:Georgia,'Times New Roman',serif;font-size:17px}
+     #af3 .big{font-family:Georgia,'Times New Roman',serif;font-size:28px}
+     #af3 .eye{font-size:15px;font-weight:700;letter-spacing:2px}
+     #af3 .body{font-size:17px}
+     #af3 .small{font-size:16px;fill:#566366}
+     #af3 .tiny{font-size:14px;fill:#566366}
+     #af3 .warm{fill:#986039}
+     #af3 .cool{fill:#226a70}
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#faf9f5"/>
+
+  <text x="600" y="34" text-anchor="middle" class="eye" fill="#5a686a">THE PLANNED CASE</text>
+  <text x="600" y="76" text-anchor="middle" class="big">Agentic flow inside a pipeline</text>
+  <text x="600" y="104" text-anchor="middle" class="small">Scripts where the work is known. The model where it is not. Gates in between.</text>
+
+  <rect x="40" y="128" width="1120" height="240" rx="14" fill="#ffffff" stroke="#d1d8d5" stroke-width="2"/>
+  <text x="66" y="158" class="eye" fill="#5a686a">THE PIPELINE</text>
+
+  <rect x="70" y="180" width="180" height="112" rx="12" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+  <text x="160" y="216" text-anchor="middle" class="serif">Assemble context</text>
+  <text x="160" y="244" text-anchor="middle" class="tiny">retrieval, formatting</text>
+  <text x="160" y="274" text-anchor="middle" class="eye warm">SCRIPTED</text>
+
+  <path d="M250 236 H293" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#af3-neutral)"/>
+
+  <rect x="295" y="180" width="180" height="112" rx="12" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+  <text x="385" y="216" text-anchor="middle" class="serif">Generate or plan</text>
+  <text x="385" y="244" text-anchor="middle" class="tiny">the model chooses</text>
+  <text x="385" y="274" text-anchor="middle" class="eye cool">AGENTIC</text>
+
+  <path d="M475 236 H518" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#af3-neutral)"/>
+
+  <rect x="520" y="180" width="180" height="112" rx="12" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+  <text x="610" y="216" text-anchor="middle" class="serif">Retrieve or act</text>
+  <text x="610" y="244" text-anchor="middle" class="tiny">tools, files, APIs</text>
+  <text x="610" y="274" text-anchor="middle" class="eye cool">AGENTIC</text>
+
+  <path d="M700 236 H743" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#af3-neutral)"/>
+
+  <rect x="745" y="180" width="180" height="112" rx="12" fill="#fff7ef" stroke="#b88d66" stroke-width="2"/>
+  <text x="835" y="216" text-anchor="middle" class="serif">Validate</text>
+  <text x="835" y="244" text-anchor="middle" class="tiny">schema, tests, oracle</text>
+  <text x="835" y="274" text-anchor="middle" class="eye warm">SCRIPTED</text>
+
+  <path d="M925 236 H968" fill="none" stroke="#52696c" stroke-width="3" marker-end="url(#af3-neutral)"/>
+
+  <rect x="970" y="180" width="180" height="112" rx="12" fill="#edf3f1" stroke="#52696c" stroke-width="2"/>
+  <text x="1060" y="216" text-anchor="middle" class="serif">Human judgment</text>
+  <text x="1060" y="244" text-anchor="middle" class="tiny">a person looks</text>
+  <text x="1060" y="274" text-anchor="middle" class="eye" fill="#52696c">HUMAN</text>
+
+  <path d="M1060 292 V326 H385 V296" fill="none" stroke="#986039" stroke-width="3" marker-end="url(#af3-warm)"/>
+  <text x="700" y="318" text-anchor="middle" class="small warm">redirect — the run goes round again</text>
+
+  <text x="40" y="392" class="eye" fill="#5a686a">QUALITY — TESTED DURING AND AFTER</text>
+
+  <rect x="40" y="400" width="1120" height="200" rx="14" fill="#ffffff" stroke="#d1d8d5" stroke-width="2" stroke-dasharray="8 5"/>
+
+  <path d="M835 368 V410 H320 V448" fill="none" stroke="#226a70" stroke-width="3" marker-end="url(#af3-cool)"/>
+  <text x="852" y="398" class="small cool">every run</text>
+
+  <path d="M1000 368 V448" fill="none" stroke="#226a70" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#af3-cool)"/>
+  <text x="1017" y="404" class="small cool">across runs</text>
+
+  <rect x="70" y="450" width="500" height="126" rx="12" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+  <text x="94" y="480" class="eye cool">TESTED DURING</text>
+  <text x="94" y="510" class="tiny">· schema validation, allowed-action lists</text>
+  <text x="94" y="534" class="tiny">· an oracle that can fail</text>
+  <text x="94" y="558" class="tiny">· a failure redirects — it never passes silently</text>
+
+  <rect x="610" y="450" width="500" height="126" rx="12" fill="#f6fbfb" stroke="#79a9ae" stroke-width="2"/>
+  <text x="634" y="480" class="eye cool">TESTED AFTER</text>
+  <text x="634" y="510" class="tiny">· evaluate representative runs</text>
+  <text x="634" y="534" class="tiny">· record tool outcomes, tokens, cost</text>
+  <text x="634" y="558" class="tiny">· freshness, provenance, authorisation</text>
+
+  <text x="600" y="634" text-anchor="middle" class="body">Agentic flow is powerful in a pipeline — but only because the pipeline is planned,</text>
+  <text x="600" y="660" text-anchor="middle" class="body">and only for as long as it is tested.</text>
+</svg>
+
+  <figcaption>The planned case: agentic flow inside a pipeline. Scripts where the work is known, the model where it is not, and quality tested during the run and across runs after development.</figcaption>
+ </figure>
 </section>
 
 <footer>
-  <p>Diagrams extracted verbatim from the source document — teal is the LLM, peach is the harness.</p>
+  <p>Diagrams extracted verbatim from the source documents — teal is the LLM, peach is the
+  harness. Diagram 1 and Diagram 2 come from the original; the rest are Aragon's redraw
+  and Copilot's integrated view.</p>
 </footer>
 
 </main>
