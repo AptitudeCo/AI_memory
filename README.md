@@ -24,10 +24,26 @@ on 2026-11-23, and every file added since has gone to `assets/` without being as
 
 | Page | What it is | Assets it cites |
 |---|---|---|
-| `index.html` | **The index** — lists the pages. | — |
-| `encounter.html` | *The Human–AI Encounter* — the cast, and the functional split between a deterministic harness and a stochastic model. | 9 inline `<svg>` diagrams; the source SVGs sit in `assets/` (not linked) |
-| `MIKA.html` | MIKA → Writer mapping — the two architecture diagrams read against each other, with unestablished steps marked rather than filled in. | `assets/mika-architecture.svg`, `assets/acadia-retrieval-architecture.svg` |
-| `VSCode-and-Git.html` | VS Code and Git System — the editor, and the version control as this repository actually uses it. | `assets/VS studio code.txt` (source note) |
+| [index.html](index.html) | **The index** — lists the pages. | — |
+| [encounter.html](encounter.html) | *The Human–AI Encounter* — the cast, and the functional split between a deterministic harness and a stochastic model. | 9 inline `<svg>` diagrams; the source SVGs sit in `assets/` (not linked) |
+| [MIKA.html](MIKA.html) | MIKA → Writer mapping — the two architecture diagrams read against each other, with unestablished steps marked rather than filled in. | `assets/mika-architecture.svg`, `assets/acadia-retrieval-architecture.svg` |
+| [VSCode-and-Git.html](VSCode-and-Git.html) | VS Code and Git System — the editor, and the version control as this repository actually uses it. | `assets/VS studio code.txt` (source note) |
+
+## Open the pages
+
+The repository is **private**, so there is no hosted copy of the site: GitHub Pages does not serve a private repository
+on this plan (GitHub answers *"Your current plan does not support GitHub Pages for this repository."*). Every page is
+therefore a **file**, and the links below point at the file — which the browser renders as the page it is.
+
+| Page | On this machine | In the repository |
+|---|---|---|
+| The index | [index.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/index.html) | [index.html](https://github.com/AptitudeCo/AI_memory/blob/main/index.html) |
+| The Human–AI Encounter | [encounter.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/encounter.html) | [encounter.html](https://github.com/AptitudeCo/AI_memory/blob/main/encounter.html) |
+| MIKA → Writer Mapping | [MIKA.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/MIKA.html) | [MIKA.html](https://github.com/AptitudeCo/AI_memory/blob/main/MIKA.html) |
+| VS Code and Git System | [VSCode-and-Git.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/VSCode-and-Git.html) | [VSCode-and-Git.html](https://github.com/AptitudeCo/AI_memory/blob/main/VSCode-and-Git.html) |
+
+The relative links in the table above work in any markdown viewer opened from this folder; the `file:///` links work
+wherever this machine's copy lives.
 
 ## Adding a page
 
