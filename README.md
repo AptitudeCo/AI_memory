@@ -33,17 +33,36 @@ on 2026-11-23, and every file added since has gone to `assets/` without being as
 
 The repository is **private**, so there is no hosted copy of the site: GitHub Pages does not serve a private repository
 on this plan (GitHub answers *"Your current plan does not support GitHub Pages for this repository."*). Every page is
-therefore a **file**, and the links below point at the file — which the browser renders as the page it is.
+therefore a **file**, and the links below open the file — which the browser renders as the page it is.
 
-| Page | On this machine | In the repository |
+**Rendered.** These open the page as a webpage, not as code:
+
+| Page | Served locally | Opened straight from disk |
 |---|---|---|
-| The index | [index.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/index.html) | [index.html](https://github.com/AptitudeCo/AI_memory/blob/main/index.html) |
-| The Human–AI Encounter | [encounter.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/encounter.html) | [encounter.html](https://github.com/AptitudeCo/AI_memory/blob/main/encounter.html) |
-| MIKA → Writer Mapping | [MIKA.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/MIKA.html) | [MIKA.html](https://github.com/AptitudeCo/AI_memory/blob/main/MIKA.html) |
-| VS Code and Git System | [VSCode-and-Git.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/VSCode-and-Git.html) | [VSCode-and-Git.html](https://github.com/AptitudeCo/AI_memory/blob/main/VSCode-and-Git.html) |
+| The index | [index.html](http://localhost:8080/index.html) | [index.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/index.html) |
+| The Human–AI Encounter | [encounter.html](http://localhost:8080/encounter.html) | [encounter.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/encounter.html) |
+| MIKA → Writer Mapping | [MIKA.html](http://localhost:8080/MIKA.html) | [MIKA.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/MIKA.html) |
+| VS Code and Git System | [VSCode-and-Git.html](http://localhost:8080/VSCode-and-Git.html) | [VSCode-and-Git.html](file:///C:/Users/Ahmed/Downloads/Hermes/Deterministic_AI_Memory/VSCode-and-Git.html) |
 
-The relative links in the table above work in any markdown viewer opened from this folder; the `file:///` links work
-wherever this machine's copy lives.
+**Source.** The same files in the repository, shown as code:
+
+| Page | In the repository |
+|---|---|
+| The index | [index.html](https://github.com/AptitudeCo/AI_memory/blob/main/index.html) |
+| The Human–AI Encounter | [encounter.html](https://github.com/AptitudeCo/AI_memory/blob/main/encounter.html) |
+| MIKA → Writer Mapping | [MIKA.html](https://github.com/AptitudeCo/AI_memory/blob/main/MIKA.html) |
+| VS Code and Git System | [VSCode-and-Git.html](https://github.com/AptitudeCo/AI_memory/blob/main/VSCode-and-Git.html) |
+
+### Serve it locally
+
+The served links need the server running. From this folder:
+
+```bash
+python -m http.server 8080
+```
+
+Then open <http://localhost:8080/index.html>. Stop the server with `Ctrl+C`. The *straight from disk* links need no
+server — they open the page straight from the file.
 
 ## Adding a page
 
