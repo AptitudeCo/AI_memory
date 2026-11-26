@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIKA &rarr; Writer Mapping</title>
+<style>
+    :root { --accent: #2f6feb; --text: #1b1f24; --muted: #57606a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #f6f8fa 0%, #eef2f7 100%);
+      padding: 2rem;
+    }
+    main {
+      max-width: 640px;
+      width: 100%;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 24px rgba(27, 31, 36, 0.08);
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    p.lead { margin: 0 0 1.5rem; color: var(--muted); }
+    ul { padding-left: 1.25rem; color: var(--muted); line-height: 1.7; }
+    code {
+      background: #eff2f5;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    a { color: var(--accent); }
+    footer { margin-top: 2rem; color: var(--muted); font-size: 0.875rem; }
+  </style>
+
+  figure { margin:0; }
+  figure img { width:100%; height:auto; display:block; border:1px solid #d0d7de; border-radius:8px; background:#fff; }
+  figcaption { margin-top:.6rem; color:var(--muted); font-size:.9rem; }
+  .pair { display:grid; gap:1.5rem; grid-template-columns:1fr; }
+  .warn { border-left:4px solid #b26b00; background:#fff8ec; padding:.7rem .9rem; border-radius:0 8px 8px 0; }
+  .q { color:#b26b00; font-weight:600; }
+  .tag { display:inline-block; font-size:.78rem; font-weight:700; padding:.1rem .45rem; border-radius:999px;
+         background:#eaf1fd; color:#2f6feb; margin-left:.4rem; }
+  .tag.un { background:#fff1e6; color:#b26b00; }
+  table { border-collapse:collapse; width:100%; margin:.6rem 0 1rem; font-size:.93rem; }
+  th,td { border:1px solid #d0d7de; padding:.45rem .6rem; text-align:left; vertical-align:top; }
+  th { background:#f0f4fa; }
+  td.un { color:#b26b00; }
+  ol,ul { padding-left:1.25rem; color:var(--muted); line-height:1.7; }
+  code { background:#eff2f5; padding:.15em .4em; border-radius:4px; font-size:.9em; }
+  pre { background:#f6f8fa; border:1px solid #d0d7de; border-radius:8px; padding:.8rem 1rem; overflow:auto; }
+  pre code { background:none; padding:0; }
+  h2 { margin:1.6rem 0 .2rem; }
+  h3 { margin:1.1rem 0 .2rem; }
+  .hr { border:0; border-top:1px solid #d0d7de; margin:1.6rem 0; }
+
+</head>
+<body>
+  <main>
+    <h1>MIKA &rarr; Writer Mapping</h1>
+    <p class="lead">Two architecture diagrams, read against each other: what Acadia's retrieval flow does today, and
+    what MIKA's internal-document Q&amp;A proposes &mdash; with every unestablished step marked rather than filled in.</p>
+
+    <h2>1 &middot; The two diagrams</h2>
+    <figure>
+      <img src="assets/mika-architecture.svg" alt="MIKA architecture: sources, ingest, retrieve, respond, deliver, with question marks on the unestablished steps">
+      <figcaption><code>assets/mika-architecture.svg</code> &mdash; <em>MIKA architecture: internal document Q&amp;A,
+      comparable to the Acadia retrieval flow.</em> Dashed lines and <span class="q">?</span> mark what is not yet
+      established.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/acadia-retrieval-architecture.svg" alt="Acadia use case architecture: one governed path from source documents to on-brand assets">
+      <figcaption><code>assets/acadia-retrieval-architecture.svg</code> &mdash; <em>Use case architecture: one governed
+      path from source documents to on-brand assets.</em></figcaption>
+    </figure>
+    <p class="warn">Both diagrams end in the same open question: <span class="q">Administration and maintenance
+    requirements?</span> It is carried in the artwork, not resolved in it.</p>
+
+    <h2>2 &middot; Element by element</h2>
+    <table>
+      <thead>
+        <tr><th>Stage</th><th>Acadia today (WRITER)</th><th>MIKA (proposed)</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sources</td><td>Box &middot; Documents &middot; Veeva Vault &middot; Documents</td>
+            <td>Box &middot; Documents &middot; Veeva Vault <span class="q">?</span></td>
+            <td class="un">unconfirmed</td></tr>
+        <tr><td>Ingest</td><td>Document sync &mdash; automated, daily &middot; Freshness check &mdash; updated and
+            expired files replaced</td>
+            <td>Document sync <span class="q">?</span> &middot; Freshness check <span class="q">?</span></td>
+            <td class="un">unconfirmed</td></tr>
+        <tr><td>Retrieve</td><td>WRITER &middot; Knowledge Graph &middot; RAG retrieval</td>
+            <td>Dataiku &middot; Knowledge Graph &middot; RAG retrieval</td>
+            <td>confirmed</td></tr>
+        <tr><td>Respond</td><td>Sourced responses &mdash; every answer cites its source</td>
+            <td>Sourced responses &mdash; every answer cites its source</td>
+            <td>confirmed</td></tr>
+        <tr><td>Deliver</td><td>On-brand assets &mdash; FAQ documents, standard response letters, emails,
+            PowerPoint decks, podcasts, enablement materials, and more</td>
+            <td>On-brand assets &mdash; the same list</td>
+            <td>confirmed</td></tr>
+        <tr><td>Optional</td><td>Metadata sync back &mdash; keeps Box and Veeva in step with the Knowledge Graph</td>
+            <td>Metadata sync back <span class="q">?</span> &mdash; whether MIKA writes anything back to Box is not
+            established</td>
+            <td class="un">unconfirmed</td></tr>
+      </tbody>
+    </table>
+    <p><strong>One open question sits in the source layer:</strong> <span class="q">sources &rarr; Dataiku
+    directly?</span></p>
+
+    <h2>3 &middot; What the mapping is</h2>
+    <ul>
+      <li>The Acadia diagram is a <strong>use case</strong>: one governed path from source documents to on-brand assets,
+      with every step confirmed.</li>
+      <li>The MIKA diagram is an <strong>internal document Q&amp;A</strong> that is explicitly <em>comparable to</em>
+      that flow &mdash; comparable, not identical.</li>
+      <li>The two agree on the retrieve, respond and deliver stages. They differ on the source layer and on ingest, where
+      MIKA's diagram is marked unconfirmed.</li>
+      <li>Dataiku appears only in MIKA's diagram, in the retrieve stage, immediately before the Knowledge Graph.</li>
+    </ul>
+
+    <h2>4 &middot; What this page does not say</h2>
+    <p>It does not claim that MIKA replaces WRITER, nor that the two are the same product. The diagrams are the evidence;
+    the comparison between them is the reading, and the reading is marked wherever the artwork leaves it open.</p>
+    <p class="warn"><span class="q">Administration and maintenance requirements?</span> &mdash; unanswered in both
+    diagrams, and therefore unanswered here.</p>
+
+    <hr class="hr">
+    <p class="lead" style="font-size:.95rem">Sources: <code>assets/mika-architecture.svg</code>,
+    <code>assets/acadia-retrieval-architecture.svg</code>. The PowerPoint originals are in <code>assets/</code> but are
+    not committed (confidential).</p>
+    <footer>Built with plain HTML &amp; CSS. &middot; <a href="index.html">Back to the index</a></footer>
+  </main>
+</body>
+</html>

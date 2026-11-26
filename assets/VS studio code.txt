@@ -1,0 +1,33 @@
+https://youtu.be/LCqAQjp9TGU
+https://youtu.be/f8_uF_IDV50, Learn Visual Studio Code in 15 minutes: 2026 Official Beginner Tutorial
+
+command palette
+ctrl-shift-p
+
+Launching VS studio code
+
+1. The Start menu
+ Win → type Visual Studio Code → Enter.
+
+ 2. Double-click Code.exe — now visible in the Explorer window I just opened.
+ ```
+   C:\Users\Ahmed
+   └── AppData                    ← hidden
+       └── Local
+           └── Programs            ← where installers put "per-user" apps
+               └── Microsoft VS Code
+                   └── Code.exe    ← this
+ ```
+
+
+ 3. From a terminal — code is already on your PATH, so this works from any terminal:
+
+ ```
+   code
+ ```
+
+ ```
+   code "C:\Users\Ahmed\Downloads\Hermes\AI_pedagogy"
+ ```
+
+code -n "C:\Users\Ahmed\Downloads\Hermes\AI_pedagogy"

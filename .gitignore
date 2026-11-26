@@ -32,3 +32,12 @@ venv/
 *.log
 npm-debug.log*
 .cache/
+
+# Office lock files
+~$*.pptx
+~$*.docx
+~$*.xlsx
+
+# Confidential source decks: the repository is public until Saeed makes it non-public,
+# so these stay out of history. Remove this rule when the repo is private.
+assets/*.pptx
