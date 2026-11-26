@@ -38,6 +38,5 @@ npm-debug.log*
 ~$*.docx
 ~$*.xlsx
 
-# Confidential source decks: the repository is public until Saeed makes it non-public,
-# so these stay out of history. Remove this rule when the repo is private.
-assets/*.pptx
+# Source decks (assets/*.pptx) are TRACKED: this repository is local-only (no Git remote).
+# If it is ever published, exclude them again or make the repo private first.

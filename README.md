@@ -1,10 +1,11 @@
 # Deterministic_AI_Memory
 
-A small static site: plain HTML with inline CSS, published to GitHub. No build step, no package manager, no
+A small static site: plain HTML with inline CSS, kept local in Git. No build step, no package manager, no
 external dependencies — every page opens from disk, offline.
 
 **Full Windows path:** `C:\Users\Ahmed\Downloads\Hermes\Deterministic_AI_Memory\`
-**Repository:** `github.com/AptitudeCo/AI_pedagogy` — to be made **non-public** (see *Confidentiality*).
+**Repository:** **local only** — there is no Git remote (the old one was `github.com/AptitudeCo/AI_pedagogy`; restore
+with `git remote add origin https://github.com/AptitudeCo/AI_pedagogy.git`). Publishing is deferred.
 
 ## The rule
 
@@ -38,20 +39,22 @@ on 2026-11-23, and every file added since has gone to `assets/` without being as
 
 ## Confidentiality
 
-Both slides of the Acadia source deck carry **WRITER | Confidential**. The decision is that this repository becomes
-**non-public**.
+Both slides of the Acadia source deck carry **WRITER | Confidential**. The decision now is that this repository stays
+**local**: no Git remote, nothing is pushed, and the source decks are tracked in the local history.
 
-**Ordering matters:** make the repository private *before* committing confidential source files. A confidentiality
-label inside a file describes the artefact; it does not control who can read it. The control is the visibility of
-the store, and the moment of exposure is the copy.
+**Why this is safe, and what would break it.** A confidentiality label inside a file describes the artefact; it does
+not control who can read it. The control is the visibility of the store, and the moment of exposure is the copy. A
+local commit is a copy nobody else can reach. If the repository is ever published, the old rule returns: make it
+private *before* pushing, not after.
 
 ## Housekeeping
 
-- `.gitignore` already excludes secrets (`.env`, `*.pem`, `token.txt`). Add `~$*.pptx` — PowerPoint's lock files are
-  not worth committing, and the current one is stale.
+- `.gitignore` excludes secrets (`.env`, `*.pem`, `token.txt`) and PowerPoint's lock files (`~$*.pptx`). The source
+  decks themselves (`assets/*.pptx`) are **tracked** — the repository is local, so they need no exclusion.
 - Every page carries its own CSS inline. Do not introduce web fonts, CDNs or other external references.
 - **New pages LINK their assets; one legacy page inlines them.** `MIKA.html` and `VSCode-and-Git.html` reference `assets/` by `<img src>` — 0 inline `<svg>` blocks — while `encounter.html` still carries 9 inline copies. Inline copies cannot drift from their file; linked ones can. `encounter.html` is the outlier and is the candidate for conversion.
-- `index.html` links out to GitHub; that is the site's only external reference, by design.
+- `index.html` used to link out to GitHub; that link is gone while the repository is local-only, so the site no
+  longer points at a stale public copy.
 
 ---
 

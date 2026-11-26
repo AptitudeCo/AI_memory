@@ -39,9 +39,9 @@
     a { color: var(--accent); }
     footer { margin-top: 2rem; color: var(--muted); font-size: 0.875rem; }
   </style>
-
-  figure { margin:0; }
-  figure img { width:100%; height:auto; display:block; border:1px solid #d0d7de; border-radius:8px; background:#fff; }
+<style>
+  figure { margin:0; max-width:100%; overflow:hidden; }
+  figure img { max-width:100%; width:100%; height:auto; display:block; border:1px solid #d0d7de; border-radius:8px; background:#fff; }
   figcaption { margin-top:.6rem; color:var(--muted); font-size:.9rem; }
   .pair { display:grid; gap:1.5rem; grid-template-columns:1fr; }
   .warn { border-left:4px solid #b26b00; background:#fff8ec; padding:.7rem .9rem; border-radius:0 8px 8px 0; }
@@ -60,7 +60,7 @@
   h2 { margin:1.6rem 0 .2rem; }
   h3 { margin:1.1rem 0 .2rem; }
   .hr { border:0; border-top:1px solid #d0d7de; margin:1.6rem 0; }
-
+</style>
 </head>
 <body>
   <main>
