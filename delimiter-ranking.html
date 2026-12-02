@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Prompt delimiters - ranking</title>
+<style>
+body{font-family:Georgia,serif;max-width:1020px;margin:2em auto;padding:0 1em;line-height:1.5;color:#111}
+h1{font-size:1.5em} h2{font-size:1.15em;margin-top:1.8em}
+table{border-collapse:collapse;width:100%;font-size:.88em;margin:1.2em 0}
+th,td{border:1px solid #bbb;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#eee}
+td.c{text-align:center;white-space:nowrap}
+td.v{text-align:center;font-variant:small-caps;white-space:nowrap}
+.mono{font-family:Consolas,monospace;white-space:nowrap}
+tr.good{background:#e6f4ea}   tr.good td:first-child{border-left:5px solid #2e7d32}
+tr.maybe{background:#fff8d6}  tr.maybe td:first-child{border-left:5px solid #c9a227}
+tr.bad{background:#fdecea}    tr.bad td:first-child{border-left:5px solid #c62828}
+code{background:#f2f2f2;padding:.05em .25em}
+.legend span{display:inline-block;padding:.15em .6em;margin-right:.6em;border-radius:2px;font-size:.85em}
+</style></head><body>
+<h1>Prompt delimiters &mdash; what actually works</h1>
+<p><em>From deeplearning.ai&rsquo;s ChatGPT Prompt Engineering for Developers, lesson 2, plus the reasoning the course never gives.</em></p>
+<p class="legend">
+<span style="background:#e6f4ea;border-left:5px solid #2e7d32">use</span>
+<span style="background:#fff8d6;border-left:5px solid #c9a227">sometimes</span>
+<span style="background:#fdecea;border-left:5px solid #c62828">don&rsquo;t use</span></p>
+<p>The course says: <q>Delimiters can be anything like: <code>```</code>, <code>"""</code>, <code>&lt; &gt;</code>, <code>&lt;tag&gt; &lt;/tag&gt;</code>, <code>:</code></q> &mdash; illustrative, uncurated, and inconsistent with the video, which names quotes, XML tags and section titles. The operative sentence is <q>any clear punctuation that separates specific pieces of text from the rest of the prompt</q>, with two stated jobs: mark which text to act on, and resist prompt injection.</p>
+<p>The only &ldquo;insert breaks&rdquo; instruction in the early lessons is unrelated: <em>&ldquo;separate the answers with line breaks&rdquo;</em> (1_2, 10:11) &mdash; output formatting, not a delimiter.</p>
+<h2>Ranking</h2>
+<table>
+  <tr><th>#</th><th>Delimiter</th><th>Paired</th><th>Open / close per 100k</th><th>What the model already reads it as</th><th>Failure mode</th><th>Verdict</th></tr>
+  <tr class="good"><td class="c">1</td><td class="mono">&lt;tag&gt;&lt;/tag&gt;</td><td class="c">named</td><td class="c">0 / 0</td><td>a literal region with a name</td><td>none; boundaries self-identify</td><td class="v">use</td></tr>
+  <tr class="good"><td class="c">2</td><td class="mono">[[[ ]]]</td><td class="c">yes</td><td class="c">0 / 0</td><td>nothing, except wiki [[link]] prefix</td><td>no convention to lean on</td><td class="v">use</td></tr>
+  <tr class="good"><td class="c">3</td><td class="mono">&lt;&lt;&lt; &gt;&gt;&gt;</td><td class="c">yes</td><td class="c">0 / 14.9</td><td>quoted block; bash &lt;&lt;&lt;; Python REPL &gt;&gt;&gt;</td><td>closer is common in code docs; meaning is compatible</td><td class="v">use</td></tr>
+  <tr class="good"><td class="c">4</td><td class="mono">```</td><td class="c">yes</td><td class="c">0 / 0</td><td>fenced literal block - do not interpret</td><td>truncates if content contains code fences</td><td class="v">use</td></tr>
+  <tr class="good"><td class="c">5</td><td class="mono">"""</td><td class="c">yes</td><td class="c">0 / 1.4</td><td>Python docstring</td><td>breaks inside a Python triple-quoted string</td><td class="v">use</td></tr>
+  <tr class="maybe"><td class="c">6</td><td class="mono">((( )))</td><td class="c">yes</td><td class="c">0.11 / 1.65</td><td>math/Lisp redundant grouping; nested calls</td><td>closer ~15x likelier than opener - forged ends</td><td class="v">sometimes</td></tr>
+  <tr class="maybe"><td class="c">7</td><td class="mono">&lt; &gt;</td><td class="c">yes</td><td class="c">27.9 / 71.1</td><td>comparison / generic / HTML tag</td><td>content with &lt; closes it early</td><td class="v">sometimes</td></tr>
+  <tr class="maybe"><td class="c">8</td><td class="mono">[ ]</td><td class="c">yes</td><td class="c">58.5 / 55.8</td><td>index, markdown link, regex class</td><td>a link inside the block closes it</td><td class="v">sometimes</td></tr>
+  <tr class="maybe"><td class="c">9</td><td class="mono">( )</td><td class="c">yes</td><td class="c">329 / 328</td><td>grouping, aside, function call</td><td>ordinary punctuation; lone ) everywhere</td><td class="v">sometimes</td></tr>
+  <tr class="bad"><td class="c">10</td><td class="mono">###</td><td class="c">no</td><td class="c">0 / 0</td><td>markdown h3; fine-tune stop marker</td><td>reads as new section - block becomes instruction</td><td class="v">don't</td></tr>
+  <tr class="bad"><td class="c">11</td><td class="mono">{ }</td><td class="c">yes</td><td class="c">32.8 / 32.7</td><td>template variable, dict literal, f-string escape</td><td>substituted as a slot before the model sees it</td><td class="v">don't</td></tr>
+  <tr class="bad"><td class="c">12</td><td class="mono">{{{ }}}</td><td class="c">n/a</td><td class="c">0 / 0</td><td>template variable x2</td><td>never reaches the model: {{{x}}} arrives as {value}</td><td class="v">don't</td></tr>
+  <tr class="bad"><td class="c">13</td><td class="mono">***</td><td class="c">no</td><td class="c">0.70 / 0.70</td><td>bold-italic emphasis, thematic break</td><td>promotes the text you meant to demote</td><td class="v">don't</td></tr>
+  <tr class="bad"><td class="c">14</td><td class="mono">:</td><td class="c">no</td><td class="c">247</td><td>sentence punctuation</td><td>not a boundary; no region</td><td class="v">don't</td></tr>
+</table>
+<p>Frequencies: 8 books, 7.4&nbsp;million characters (seven technical titles incl. <em>Clean Code</em>, <em>Introduction to Algorithms</em>, <em>The Quick Python Book</em>, plus J.&nbsp;Smith&rsquo;s <em>The Fraud</em>). The corpus is code-heavy, which inflates <code>( )</code> and <code>&gt;&gt;&gt;</code>; in literary prose alone parens fall to 5 per 100k. Two asymmetries are corpus-independent: closers appear far more often than openers for <code>&gt;&gt;&gt;</code> and <code>((( )))</code>, so a forged end of block is likelier than a forged start.</p>
+<h2>Rules</h2>
+<ol>
+<li><strong>Rarer than the data.</strong> If the content can contain your marker, the boundary is forgeable. Measure the closer, not just the opener.</li>
+<li><strong>Semantically unemployed.</strong> A marker that already means something sends that instruction instead &mdash; and <code>{{{ }}}</code> means it so strongly that your own language rewrites it away: <code>f"{{{x}}}"</code> yields <code>{value}</code>.</li>
+<li><strong>Paired beats unpaired, but the benefit is verifiability, not safety.</strong> Rarity stops injection; a <em>named</em> pair lets you count tags or use a nonce before calling the API. Symmetric fences work only because a learned convention supplies the alternation.</li>
+<li><strong>Where unpaired wins:</strong> terminal regions (text last in the prompt) and output templates &mdash; the course&rsquo;s own cell&nbsp;18 uses one-sided labels <code>Text:</code> / <code>Summary:</code> / <code>Output JSON:</code>. Pair what you don&rsquo;t control; label what you want produced.</li>
+</ol>
+</body></html>
