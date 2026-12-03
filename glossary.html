@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>OpenWorker Harness SDK: Glossary</h1>
+<p>Source: <a href="https://www.deeplearning.ai/courses/agent-harness-engineering">Agent Harness Engineering: Build an agent by wrapping an LLM with a harness</a> </p>
+
+<h2>Core Building Blocks</h2>
+<ul>
+<li><strong>Large Language Model (LLM):</strong> The model that drives decision-making in your agent. On its own, an LLM only takes text in and generates text out—it needs surrounding code and tools to actually do things in the world.</li>
+<li><strong>Agent:</strong> Software where an LLM repeatedly decides what step to take next—calling tools, inspecting results, or messaging the user—until a goal is completed.</li>
+<li><strong>Agent Harness:</strong> The code and tools you wrap around an LLM to turn it into a working agent. The harness handles user input, sends requests to the LLM, executes tool calls, enforces guardrails, and manages memory.</li>
+<li><strong>Agentic Loop:</strong> The cycle at the heart of a harness: your code sends a request to the LLM, the LLM responds, your code runs any tool function the LLM asked for, and the output goes back to the LLM in the next request until the task is done.</li>
+<li><strong>Request and Response:</strong> A <em>request</em> is the full payload your harness sends to the LLM (system instructions, conversation history, and tool results). A <em>response</em> is what the LLM sends back—either a tool call or a reply for the user.</li>
+<li><strong>System Prompt (Instructions):</strong> The prompt baked into your harness code that defines the agent&#x27;s role, workflow, and available tools (for example, <em>&quot;You are an expert file organizer agent...&quot;</em>).</li>
+<li><strong>Tool:</strong> A function your harness gives the agent permission to call, such as <code>list_dir</code>, <code>read_file</code>, <code>mk_dir</code>, <code>move_file</code>, or <code>remove_dir</code>. Because an agent can only perform actions its tools allow, leaving out destructive tools (like file deletion) is one of the simplest ways to limit risk.</li>
+<li><strong>Tool Call and Tool Response:</strong> A <em>tool call</em> is when the LLM asks your code to run a function with specific arguments (like <code>list_dir(Downloads/)</code>). The <em>tool response</em> is what that function returns—success, an error, or data—which gets passed back to the LLM for its next decision.</li>
+<li><strong>OpenWorker Harness SDK:</strong> The open-source SDK used in this course. It abstracts away the boilerplate of the agentic loop, tool routing, guardrails, and memory so you can focus on your app&#x27;s logic and user experience.</li>
+</ul>
+<hr/>
+<h2>Reliability and Guardrails</h2>
+<ul>
+<li><strong>Stochastic Behavior:</strong> The inherent randomness in LLM outputs. Because an LLM is stochastic, running the same prompt twice can lead to different UI designs or tool-call sequences—and occasionally unexpected mistakes.</li>
+<li><strong>Reliability:</strong> How consistently an agent gets the job done without errors. A quick prototype might work 80% of the time, while getting to 95–99% reliability takes systematic testing, error analysis, and well-placed guardrails.</li>
+<li><strong>Guardrail:</strong> A check written in your harness code at an input or output boundary—on user messages, tool calls, tool outputs, outgoing LLM requests, or final replies—to catch and stop risky behavior in code rather than hoping the LLM follows every prompt rule.</li>
+<li><strong>Reject (Block):</strong> A guardrail action that stops a tool call from running at all—for example, rejecting <code>read_file</code> whenever the target file is <code>.env</code> or ends in <code>.key</code> so sensitive files are never opened.</li>
+<li><strong>Redact:</strong> A guardrail action that masks sensitive strings in memory while keeping the rest of the text usable. If a project notes file happens to contain an API key, redaction obscures the key before the text is sent to the LLM.</li>
+<li><strong>Regular Expression (Regex):</strong> A pattern for matching specific text formats, such as <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>, the <code>sk-</code> prefix on secret keys, or Social Security Numbers (<code>SSN</code>).</li>
+<li><strong>API Key:</strong> A secret credential used to authenticate with paid web services (like an LLM provider). Guardrails help ensure local API keys sitting in files or chat inputs aren&#x27;t accidentally sent over the internet to an external model.</li>
+<li><strong>Environment File (<code>.env</code>):</strong> A local config file where developers store secret API keys and credentials—and a prime candidate for a read-blocking guardrail.</li>
+<li><strong>User Approval:</strong> A guardrail flow where the harness pauses on a high-impact action and asks the user to approve or decline before proceeding—such as confirming before moving a flagged file into a <code>Confidential/</code> folder or issuing a refund.</li>
+</ul>
+<hr/>
+<h2>Memory and Context</h2>
+<ul>
+<li><strong>Agent Memory:</strong> Persistent storage that lets an agent carry facts and user preferences across sessions so it improves over time, stays consistent, and doesn&#x27;t ask the same questions repeatedly.</li>
+<li><strong>Memory List:</strong> The default memory mechanism in the OpenWorker Harness SDK. It starts as an empty list and grows as preferences are saved (for example, <em>&quot;Put travel with kids in <code>Kids/</code>; non-kid travel only in <code>Travel/</code>&quot;</em>), paired with built-in tools to list, read, and delete saved items.</li>
+<li><strong>Memory Architectures:</strong> Common ways teams structure agent memory as apps scale:
+<ol>
+<li><strong>List of items:</strong> Appending saved preferences to a list (the OpenWorker SDK default).</li>
+<li><strong>Markdown file:</strong> Maintaining a living notes file such as <code>MEMORY.md</code>.</li>
+<li><strong>Context history search:</strong> Indexing and searching past back-and-forth turns between the harness and the LLM for relevant snippets.</li>
+<li><strong>Database of key facts:</strong> Extracting structured facts (such as names, accounts, or rules) into a database for targeted lookup.</li>
+</ol>
+</li>
+<li><strong>Context Compaction (Memory Compaction):</strong> Summarizing a long back-and-forth session between your code and the LLM so the conversation history stays manageable. The OpenWorker Harness SDK handles context compaction automatically.</li>
+</ul>
+<hr/>
+<h2>Building with Coding Agents</h2>
+<ul>
+<li><strong>Coding Agent:</strong> An agent (like Claude Code, Codex, OpenCode, or the one in the Practice Build environment) equipped with file and shell tools so it can write code, run commands, inspect errors, and iterate on an app for you.</li>
+<li><strong>Agent Skill (<code>openworker-harness-builder</code>):</strong> An installable skill package (<code>npx @openworkerai/openworker-harness-builder</code>) that gives your coding agent the context and patterns it needs to build apps with the OpenWorker Harness SDK.</li>
+<li><strong>What You Can Build with a Harness:</strong>
+<ul>
+<li><strong>File Organizer:</strong> Inspects a folder (<code>Downloads/</code>, <code>Temp1/</code>), creates subfolders, moves files, protects <code>.env</code> and <code>.key</code> files with guardrails, and remembers your sorting preferences.</li>
+<li><strong>Customer Support Agent:</strong> Queries order databases and handles cancellations or refunds behind approval guardrails.</li>
+<li><strong>Domain Brainstormer:</strong> Generates creative domain ideas and calls an availability-check tool in a loop until it finds open domains.</li>
+<li><strong>Deep Research Agent:</strong> Combines <code>web_search</code> and <code>web_fetch</code> tools to explore sources, follow links, and synthesize a detailed report.</li>
+</ul>
+</li>
+</ul>
+</body>
+</html>
