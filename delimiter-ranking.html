@@ -17,14 +17,27 @@ code{background:#f2f2f2;padding:.05em .25em}
 </style></head><body>
 <h1>Prompt delimiters </h1>
 
+
+<p>Adapated from: <a href="https://github.com/ksm26/chatGPT-Prompt-Engineering-for-Developers">ChatGPT Prompt Engineering for Developers github repo</a> </p>
+<p>In the course, the discussion on delimiters is relatively short.  
+The jupyter notebook provided briefly states 
+  <b>
+  "Delimiters can be anything like: &#96;&#96;&#96;, &quot;&quot;&quot;, &lt; &gt;, &lt;tag&gt;
+    &lt;/tag&gt;"
+  </b> 
+</p>
+
+<p>The table below was developed based on a discussion with Deepseek about the content of the course material.</p>
+
+
+
+
+<h2>Ranking</h2>
+
 <p class="legend">
 <span style="background:#e6f4ea;border-left:5px solid #2e7d32">use</span>
 <span style="background:#fff8d6;border-left:5px solid #c9a227">sometimes</span>
 <span style="background:#fdecea;border-left:5px solid #c62828">don&rsquo;t use</span></p>
-
-<p>Adapated from: <a href="https://github.com/ksm26/chatGPT-Prompt-Engineering-for-Developers">ChatGPT Prompt Engineering for Developers github repo</a> </p>
-
-<h2>Ranking</h2>
 <table>
   <tr><th>#</th><th>Delimiter</th><th>Paired</th><th>Open / close per 100k</th><th>What the model already reads it as</th><th>Failure mode</th><th>Verdict</th></tr>
   <tr class="good"><td class="c">1</td><td class="mono">&lt;tag&gt;&lt;/tag&gt;</td><td class="c">named</td><td class="c">0 / 0</td><td>a literal region with a name</td><td>none; boundaries self-identify</td><td class="v">use</td></tr>
