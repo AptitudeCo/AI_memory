@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delimiters &amp; x-Shot Prompting — Examples</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.4rem; }
+  ol > li { margin-top: 1.5rem; font-weight: bold; }
+  pre { background: #f5f5f0; border: 1px solid #ddd; padding: 1rem; white-space: pre-wrap; font-size: 0.9rem; font-weight: normal; }
+</style>
+</head>
+<body>
+
+<h1>Delimiters &amp; x-Shot Prompting</h1>
+
+<ol>
+
+
+<li>Format transformation (XML-tagged shots)
+<pre>
+&lt;example1&gt;John Smith, 34, Cairo → SMITH_J | 34 | EG&lt;/example1&gt;
+&lt;example2&gt;Ana López, 28, Madrid → LOPEZ_A | 28 | ES&lt;/example2&gt;
+&lt;task&gt;Wei Chen, 41, Shanghai →&lt;/task&gt;
+</pre>
+</li>
+
+<li>Emotion classification (task wrapper + shots)
+<pre>
+&lt;task&gt;You will review a series of quotes from customer messages
+and will classify them into emotions.
+
+&lt;example1&gt;"Arrived broken, want refund" → angry&lt;/example1&gt;
+&lt;example2&gt;"Works fine, delivery was slow" → mixed&lt;/example2&gt;
+&lt;example3&gt;"Loved it, buying another!" → happy&lt;/example3&gt;
+
+&lt;complete&gt;
+"The zipper broke after one day" →
+&lt;/complete&gt;
+
+&lt;/task&gt;
+</pre>
+</li>
+
+<li>Style transfer (plain → pirate)
+<pre>
+&lt;example1&gt;
+Plain: The meeting is postponed.
+Pirate: Arrr, the parley be delayed!
+&lt;/example1&gt;
+
+&lt;example2&gt;
+Plain: Please close the door.
+Pirate: Shut the hatch, ye scallywag!
+&lt;/example2&gt;
+
+&lt;task&gt;
+Plain: The coffee is cold.
+Pirate:
+&lt;/task&gt;
+</pre>
+</li>
+
+
+<li>Few-shot role-play (child / grandparent)
+<pre>
+Take the role of a child. You are continuing this conversation
+[[[
+&lt;child&gt;: Teach me about patience.
+
+&lt;grandparent&gt;: The river that carves the deepest
+valley flows from a modest spring; the
+grandest symphony originates from a single note;
+the most intricate tapestry begins with a solitary thread.
+
+&lt;child&gt;: Teach me about resilience.
+
+&lt;grandparent&gt;: The tree that bends in the storm keeps its roots in the earth;
+the river that meets a stone finds another path;
+the garden that loses its blossoms to frost can bloom again in spring.
+]]]
+
+Answer as the child
+</pre>
+</li>
+
+
+</ol>
+
+</body>
+</html>
